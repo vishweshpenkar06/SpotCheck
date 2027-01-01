@@ -147,6 +147,14 @@ class Identifier:
     def _load_gallery(self) -> None:
         ds = self.cfg.get("gallery_dataset", "D1")
         cache = ROOT / f"data/interim/embeddings/{self.embedder_key}_{ds}_crops{self.crop_size}.parquet"
+        if self.embedder_key == "M3" and not cache.exists():
+            import glob
+
+            cks = sorted(
+                glob.glob(str(ROOT / f"data/interim/embeddings/M3_*_{ds}_crops{self.crop_size}.parquet"))
+            )
+            if cks:
+                cache = Path(cks[0])
         self._embedder_obj = self._embedder()
         from .data.splits import load_split
 

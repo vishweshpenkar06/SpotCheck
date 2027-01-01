@@ -1,0 +1,38 @@
+{
+  "gate": "3",
+  "passed": true,
+  "commit": "d74a700",
+  "timestamp": "2027-01-01T10:53:01Z",
+  "criteria": [
+    {
+      "id": "G3.1",
+      "desc": "M3 no_aug seed42 manifest",
+      "status": "PASS",
+      "evidence": "results/metrics/m3_no_aug_seed42_best.json (1 matches)"
+    },
+    {
+      "id": "G3.2",
+      "desc": "M3 degrade_aug seed42 manifest",
+      "status": "PASS",
+      "evidence": "results/metrics/m3_degrade_aug_seed42_best.json (1 matches)"
+    },
+    {
+      "id": "G3.3",
+      "desc": "E4 table",
+      "status": "PASS",
+      "evidence": "results/metrics/E4_m3_vs_baselines_val.json (1 matches)"
+    },
+    {
+      "id": "G3.4",
+      "desc": "E5 ablation",
+      "status": "PASS",
+      "evidence": "results/metrics/E5_ablation_val.json (1 matches)"
+    },
+    {
+      "id": "G3.tests",
+      "desc": "test suite passes",
+      "status": "PASS",
+      "evidence": "................................................................         [100%]"
+    }
+  ]
+}

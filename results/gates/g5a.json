@@ -1,0 +1,38 @@
+{
+  "gate": "5a",
+  "passed": true,
+  "commit": "d74a700",
+  "timestamp": "2027-01-01T10:54:13Z",
+  "criteria": [
+    {
+      "id": "G5A.1",
+      "desc": "detector metrics",
+      "status": "PASS",
+      "evidence": "results/metrics/detector_*.json (1 matches)"
+    },
+    {
+      "id": "G5A.2",
+      "desc": "pipeline module",
+      "status": "PASS",
+      "evidence": "src/spotcheck/pipeline.py (1 matches)"
+    },
+    {
+      "id": "G5A.3",
+      "desc": "E10 crop comparison",
+      "status": "PASS",
+      "evidence": "results/metrics/E10_crop_comparison_val.json (1 matches)"
+    },
+    {
+      "id": "G5A.4",
+      "desc": "live v1 artifact",
+      "status": "PASS",
+      "evidence": "results/demo/live_v1.png (1 matches)"
+    },
+    {
+      "id": "G5A.tests",
+      "desc": "test suite passes",
+      "status": "PASS",
+      "evidence": "................................................................         [100%]"
+    }
+  ]
+}

@@ -78,7 +78,7 @@ def check() -> tuple[bool, list[str], dict]:
         if not p.exists():
             continue
         text = p.read_text()
-        for m in re.findall(r"`?(results/[A-Za-z0-9_./-]+\.(?:json|png|md))`?", text):
+        for m in re.findall(r"`?(results/[A-Za-z0-9_./-]+\.(?:json|png|md))\b`?", text):
             if "*" in m:
                 continue
             if not (ROOT / m).exists():
@@ -160,7 +160,7 @@ def check() -> tuple[bool, list[str], dict]:
                 "timestamp",
                 "command",
             ]:
-                if not m.get(k):
+                if k not in m or m.get(k) in (None, ""):
                     bad_meta.append(f"{p.name}: missing meta.{k}")
                     break
     rec(not bad_meta, f"result JSON metadata valid ({bad_meta[:5]})")

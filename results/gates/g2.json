@@ -1,0 +1,50 @@
+{
+  "gate": "2",
+  "passed": true,
+  "commit": "d74a700",
+  "timestamp": "2027-01-01T10:52:31Z",
+  "criteria": [
+    {
+      "id": "G2.1",
+      "desc": "E1/E2 baseline JSONs",
+      "status": "PASS",
+      "evidence": "results/metrics/E2_M1_D1_val.json (1 matches)"
+    },
+    {
+      "id": "G2.2",
+      "desc": "E2b audit",
+      "status": "PASS",
+      "evidence": "results/metrics/E2b_audit.json (1 matches)"
+    },
+    {
+      "id": "G2.3",
+      "desc": "E3 robustness summary",
+      "status": "PASS",
+      "evidence": "results/metrics/E3_robustness_summary.json (1 matches)"
+    },
+    {
+      "id": "G2.4",
+      "desc": "protocol freeze doc",
+      "status": "PASS",
+      "evidence": "docs/PROTOCOL_FREEZE.md (1 matches)"
+    },
+    {
+      "id": "G2.5",
+      "desc": "RESULTS.md generated",
+      "status": "PASS",
+      "evidence": "docs/RESULTS.md (1 matches)"
+    },
+    {
+      "id": "G2.6",
+      "desc": "spike live artifact",
+      "status": "PASS",
+      "evidence": "results/demo/spike_live.mp4 (1 matches)"
+    },
+    {
+      "id": "G2.tests",
+      "desc": "test suite passes",
+      "status": "PASS",
+      "evidence": "................................................................         [100%]"
+    }
+  ]
+}

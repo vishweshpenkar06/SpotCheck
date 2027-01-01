@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "FINAL_M1_D1_test_seed42_20270101T104200",
+    "experiment": "FINAL",
+    "model": "M1",
+    "dataset": "D1",
+    "split": "test",
+    "split_hash": "sha256:42f98005982a3e81f342b3788b5099e51f4173848e12db221cdfbf80ae417f3b",
+    "seed": 42,
+    "config_hash": "sha256:ee456970708d38576973e4ff23b291f6cc8483725c1bb8baf360f6888be50bf0",
+    "commit": "d74a700",
+    "timestamp": "2027-01-01T10:42:00Z",
+    "command": "python scripts/final_eval.py",
+    "contaminated": true,
+    "signal": "top1_sim",
+    "method": "temperature",
+    "tau": 0.803599,
+    "label": "in-domain (pretraining-contaminated)"
+  },
+  "metrics": {
+    "closed": {
+      "n_queries": 258,
+      "n_identities": 207,
+      "top1": 0.43410852713178294,
+      "top5": 0.6085271317829457,
+      "balanced_top1": 0.3285024154589372,
+      "worst_decile_recall": 0.0
+    },
+    "open": {
+      "top1_sim": {
+        "n_known": 258,
+        "n_unknown": 1495,
+        "auroc": 0.645448653133183,
+        "fpr_at_95tpr": 0.8062015503875969
+      },
+      "margin": {
+        "n_known": 258,
+        "n_unknown": 1495,
+        "auroc": 0.5577584195379949,
+        "fpr_at_95tpr": 0.7635658914728682
+      },
+      "softmax_1": {
+        "n_known": 258,
+        "n_unknown": 1495,
+        "auroc": 0.3879417178709393,
+        "fpr_at_95tpr": 0.8914728682170543
+      }
+    },
+    "calibration": {
+      "p_correct_ece15_before": 0.4263565209105516,
+      "p_correct_ece15_after": 0.1445001705739281,
+      "p_correct_adaptive_ece": 0.14450017057392817,
+      "p_known_ece15": 0.26397805207693753,
+      "brier_p_correct": 0.1652275539361516,
+      "nll_p_correct": 0.5092951748573477
+    },
+    "selective": {
+      "n_queries": 1753,
+      "aurc": 0.8644129520107402,
+      "acc_at_cov_50": 0.09236031927023945,
+      "acc_at_cov_70": 0.07573289902280131,
+      "acc_at_cov_90": 0.06717363751584284,
+      "tau_0.8036": {
+        "tau": 0.803599,
+        "coverage": 0.01939532230462065,
+        "accepted_precision": 0.7352941176470589,
+        "n_accepted": 34
+      }
+    },
+    "threshold_at_tau": {
+      "tau": 0.803599,
+      "coverage": 0.01939532230462065,
+      "accepted_precision": 0.7352941176470589,
+      "n_accepted": 34
+    }
+  }
+}

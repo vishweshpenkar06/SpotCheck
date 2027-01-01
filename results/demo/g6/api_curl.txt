@@ -1,0 +1,28 @@
+GET /health -> 200 {"status":"ok","model_loaded":false,"identifier_error":null}
+GET /version -> 200 {"model_version": "", "config_hash": "sha256:767237d492fd01d1153f8169d211dc6d71b1de7b61a76c35c321a6a645720629", "git_commit": "d74a700", "calibration": {}, "disclaimer": "Research prototype. Assists expert review. Not for enforcement decisions."}
+POST /identify (valid image) -> 200
+{
+ "status": "UNKNOWN",
+ "unknown_threshold": 0.4594,
+ "crop_bbox": [
+  730.81,
+  652.2,
+  1165.16,
+  501.05
+ ],
+ "timings_ms": {
+  "detect": 31.99,
+  "embed": 310.38,
+  "search": 4.03,
+  "explain": 208.21,
+  "total": 563.09
+ },
+ "model_version": "M3-fbee1dcb-calib-D2",
+ "disclaimer": "Research prototype. Assists expert review. Not for enforcement decisions.",
+ "message": "Not confident enough to identify \u2014 nearest gallery matches shown for review only."
+}
+candidates: [{"individual_id": "69b85f85-50d6-4cc6-8f79-a555afeee830", "score": 0.9835, "confidence": 0.0063}, {"individual_id": "3cf1095b-0ea1-427c-89a8-1c34bbf104c1", "score": 0.9189, "confidence": 0.0063}, {"individual_id": "84a2c56b-d51a-4883-8fde-33a11004fffc", "score": 0.9153, "confidence": 0.0063}]
+has match_view: True
+POST /identify (corrupt) -> 400 {"status":"error","error_code":"invalid_image"}
+POST /identify (empty) -> 400 {"status":"error","error_code":"empty"}
+POST /identify (oversized >10MB) -> 413 {"status":"error","error_code":"too_large"}

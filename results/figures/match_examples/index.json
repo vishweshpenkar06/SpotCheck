@@ -1,0 +1,186 @@
+{
+  "caption": "Supports expert review. Not proof of identity.",
+  "n": 20,
+  "examples": [
+    {
+      "file": "01_D2_00115.png",
+      "row_id": "D2_00115",
+      "top1": "LpM0019",
+      "correct": false,
+      "matches": 0,
+      "score": 0.0,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "02_D2_00435.png",
+      "row_id": "D2_00435",
+      "top1": "LpF0042",
+      "correct": false,
+      "matches": 38,
+      "score": 0.08260869565217391,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "03_D2_00278.png",
+      "row_id": "D2_00278",
+      "top1": "LpF0036",
+      "correct": false,
+      "matches": 39,
+      "score": 0.06842105263157895,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "04_D2_00297.png",
+      "row_id": "D2_00297",
+      "top1": "LpF0036",
+      "correct": true,
+      "matches": 38,
+      "score": 0.020640956002172733,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "05_D2_00640.png",
+      "row_id": "D2_00640",
+      "top1": "LpF0039",
+      "correct": false,
+      "matches": 5,
+      "score": 0.003885003885003885,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "06_D2_00048.png",
+      "row_id": "D2_00048",
+      "top1": "LpM0002",
+      "correct": false,
+      "matches": 21,
+      "score": 0.0105,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "07_D2_00685.png",
+      "row_id": "D2_00685",
+      "top1": "LpM0011",
+      "correct": false,
+      "matches": 25,
+      "score": 0.0125,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "08_D2_00018.png",
+      "row_id": "D2_00018",
+      "top1": "LpF0009",
+      "correct": false,
+      "matches": 36,
+      "score": 0.020930232558139535,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "09_D2_00691.png",
+      "row_id": "D2_00691",
+      "top1": "LpF0036",
+      "correct": false,
+      "matches": 36,
+      "score": 0.06315789473684211,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "10_D2_00589.png",
+      "row_id": "D2_00589",
+      "top1": "LpM0011",
+      "correct": false,
+      "matches": 0,
+      "score": 0.0,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "11_D2_00668.png",
+      "row_id": "D2_00668",
+      "top1": "LpM0011",
+      "correct": false,
+      "matches": 35,
+      "score": 0.022278803309993635,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "12_D2_00548.png",
+      "row_id": "D2_00548",
+      "top1": "LpF0036",
+      "correct": false,
+      "matches": 17,
+      "score": 0.02312925170068027,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "13_D2_00042.png",
+      "row_id": "D2_00042",
+      "top1": "LpF0036",
+      "correct": false,
+      "matches": 36,
+      "score": 0.06315789473684211,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "14_D2_00005.png",
+      "row_id": "D2_00005",
+      "top1": "LpF0036",
+      "correct": false,
+      "matches": 32,
+      "score": 0.03470715835140998,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "15_D2_00509.png",
+      "row_id": "D2_00509",
+      "top1": "LpM0027",
+      "correct": false,
+      "matches": 4,
+      "score": 0.0034071550255536627,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "16_D2_00591.png",
+      "row_id": "D2_00591",
+      "top1": "LpF0036",
+      "correct": false,
+      "matches": 24,
+      "score": 0.0326530612244898,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "17_D2_00256.png",
+      "row_id": "D2_00256",
+      "top1": "LpF0036",
+      "correct": false,
+      "matches": 29,
+      "score": 0.03945578231292517,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "18_D2_00432.png",
+      "row_id": "D2_00432",
+      "top1": "LpF0036",
+      "correct": false,
+      "matches": 34,
+      "score": 0.034764826175869123,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "19_D2_00364.png",
+      "row_id": "D2_00364",
+      "top1": "LpF0036",
+      "correct": false,
+      "matches": 27,
+      "score": 0.036734693877551024,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    },
+    {
+      "file": "20_D2_00043.png",
+      "row_id": "D2_00043",
+      "top1": "LpM0011",
+      "correct": false,
+      "matches": 35,
+      "score": 0.0175,
+      "source_preds": "E10_M3_D2_detector_crop_val_seed42.parquet"
+    }
+  ]
+}

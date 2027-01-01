@@ -1,0 +1,56 @@
+{
+  "gate": "7",
+  "passed": true,
+  "commit": "d74a700",
+  "timestamp": "2027-01-01T10:56:13Z",
+  "criteria": [
+    {
+      "id": "G7.1",
+      "desc": "HOW_IT_WORKS",
+      "status": "PASS",
+      "evidence": "docs/HOW_IT_WORKS.md (1 matches)"
+    },
+    {
+      "id": "G7.2",
+      "desc": "ETHICS",
+      "status": "PASS",
+      "evidence": "docs/ETHICS_AND_LIMITS.md (1 matches)"
+    },
+    {
+      "id": "G7.3",
+      "desc": "MODEL_CARD",
+      "status": "PASS",
+      "evidence": "docs/MODEL_CARD.md (1 matches)"
+    },
+    {
+      "id": "G7.4",
+      "desc": "README",
+      "status": "PASS",
+      "evidence": "README.md (1 matches)"
+    },
+    {
+      "id": "G7.5",
+      "desc": "verify report",
+      "status": "PASS",
+      "evidence": "results/verify_numbers_report.txt (1 matches)"
+    },
+    {
+      "id": "G7.6",
+      "desc": "launch pack",
+      "status": "PASS",
+      "evidence": "docs/LAUNCH_PACK.md (1 matches)"
+    },
+    {
+      "id": "G7.7",
+      "desc": "model card / experiment log",
+      "status": "PASS",
+      "evidence": "docs/EXPERIMENT_LOG.md (1 matches)"
+    },
+    {
+      "id": "G7.tests",
+      "desc": "test suite passes",
+      "status": "PASS",
+      "evidence": "................................................................         [100%]"
+    }
+  ]
+}

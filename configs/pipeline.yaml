@@ -1,0 +1,17 @@
+# Deployed pipeline configuration (selected on clean D2 validation).
+embedder: M3
+checkpoint: checkpoints/m3_degrade_aug_seed42.pt
+dataset: D2
+seed: 42
+crop_size: 256
+use_detector: true
+detector_weights: checkpoints/detector_best.onnx
+detector_conf: 0.25
+match_view: true
+matcher_backend: sift
+calibration_json: configs/calibration.json
+gallery_dataset: D1
+low_quality:
+  min_box_side_px: 32
+  min_box_area_fraction: 0.005
+  min_laplacian_var: 1.0

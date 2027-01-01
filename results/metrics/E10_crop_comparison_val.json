@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "E10_ALL_D1+D2_val_seed42_20270101T103614",
+    "experiment": "E10",
+    "model": "ALL",
+    "dataset": "D1+D2",
+    "split": "val",
+    "split_hash": "sha256:42f98005982a3e81f342b3788b5099e51f4173848e12db221cdfbf80ae417f3b",
+    "seed": 42,
+    "config_hash": "sha256:ee456970708d38576973e4ff23b291f6cc8483725c1bb8baf360f6888be50bf0",
+    "commit": "d74a700",
+    "timestamp": "2027-01-01T10:36:14Z",
+    "command": "scripts/evaluate_pipeline_conditions.py --models M1 M2 M3 --datasets D1 D2 --deploy-model auto --write-deploy-calibration"
+  },
+  "summary": {
+    "generated_at": "2027-01-01T10:36:13Z",
+    "detector": "checkpoints/detector_best.pt",
+    "conditions": {
+      "M1_D1_detector_crop": {
+        "top1": 0.4448669201520912,
+        "top5": 0.5779467680608364,
+        "balanced_top1": 0.3213333333333333,
+        "auroc_top1": 0.7274524714828897,
+        "fpr95": 0.9011406844106464,
+        "n_queries": 1013,
+        "n_known": 263,
+        "n_unknown": 750,
+        "detector_misses": 10,
+        "detector_rate": 0.9902248289345064,
+        "n_val_queries_all": 1023
+      },
+      "M1_D1_full_frame": {
+        "top1": 0.14232209737827714,
+        "top5": 0.2546816479400749,
+        "balanced_top1": 0.10295566502463054,
+        "auroc_top1": 0.5244832847829103,
+        "fpr95": 0.9288389513108615,
+        "n_queries": 1023,
+        "n_known": 267,
+        "n_unknown": 756,
+        "detector_misses": 0,
+        "detector_rate": 1.0,
+        "n_val_queries_all": 1023
+      },
+      "M1_D1_gt_crop": {
+        "top1": 0.4232209737827715,
+        "top5": 0.5767790262172284,
+        "balanced_top1": 0.2947454844006568,
+        "auroc_top1": 0.724377266512098,
+        "fpr95": 0.8764044943820225,
+        "n_queries": 1023,
+        "n_known": 267,
+        "n_unknown": 756
+      },
+      "M1_D2_detector_crop": {
+        "top1": 0.0684931506849315,
+        "top5": 0.1232876712328767,
+        "balanced_top1": 0.058823529411764705,
+        "auroc_top1": 0.6211980496865568,
+        "fpr95": 0.8356164383561644,
+        "n_queries": 191,
+        "n_known": 73,
+        "n_unknown": 118,
+        "detector_misses": 3,
+        "detector_rate": 0.9845360824742269,
+        "n_val_queries_all": 194
+      },
+      "M2_D1_detector_crop": {
+        "top1": 0.41064638783269963,
+        "top5": 0.5665399239543726,
+        "balanced_top1": 0.30633333333333335,
+        "auroc_top1": 0.7038174904942965,
+        "fpr95": 0.7604562737642585,
+        "n_queries": 1013,
+        "n_known": 263,
+        "n_unknown": 750,
+        "detector_misses": 10,
+        "detector_rate": 0.9902248289345064,
+        "n_val_queries_all": 1023
+      },
+      "M2_D1_full_frame": {
+        "top1": 0.26217228464419473,
+        "top5": 0.45692883895131087,
+        "balanced_top1": 0.17619047619047618,
+        "auroc_top1": 0.5830187464082596,
+        "fpr95": 0.9325842696629213,
+        "n_queries": 1023,
+        "n_known": 267,
+        "n_unknown": 756,
+        "detector_misses": 0,
+        "detector_rate": 1.0,
+        "n_val_queries_all": 1023
+      },
+      "M2_D1_gt_crop": {
+        "top1": 0.4232209737827715,
+        "top5": 0.5468164794007491,
+        "balanced_top1": 0.312807881773399,
+        "auroc_top1": 0.7048926936567386,
+        "fpr95": 0.7902621722846442,
+        "n_queries": 1023,
+        "n_known": 267,
+        "n_unknown": 756
+      },
+      "M2_D2_detector_crop": {
+        "top1": 0.0547945205479452,
+        "top5": 0.1643835616438356,
+        "balanced_top1": 0.06372549019607843,
+        "auroc_top1": 0.6023914557696772,
+        "fpr95": 0.9178082191780822,
+        "n_queries": 191,
+        "n_known": 73,
+        "n_unknown": 118,
+        "detector_misses": 3,
+        "detector_rate": 0.9845360824742269,
+        "n_val_queries_all": 194
+      },
+      "M3_D1_detector_crop": {
+        "top1": 0.4448669201520912,
+        "top5": 0.5855513307984791,
+        "balanced_top1": 0.3263333333333333,
+        "auroc_top1": 0.7252927756653993,
+        "fpr95": 0.8745247148288974,
+        "n_queries": 1013,
+        "n_known": 263,
+        "n_unknown": 750,
+        "detector_misses": 10,
+        "detector_rate": 0.9902248289345064,
+        "n_val_queries_all": 1023
+      },
+      "M3_D1_full_frame": {
+        "top1": 0.14606741573033707,
+        "top5": 0.2883895131086142,
+        "balanced_top1": 0.10164203612479475,
+        "auroc_top1": 0.5302449319303252,
+        "fpr95": 0.9101123595505618,
+        "n_queries": 1023,
+        "n_known": 267,
+        "n_unknown": 756,
+        "detector_misses": 0,
+        "detector_rate": 1.0,
+        "n_val_queries_all": 1023
+      },
+      "M3_D1_gt_crop": {
+        "top1": 0.4756554307116105,
+        "top5": 0.5880149812734082,
+        "balanced_top1": 0.3497536945812808,
+        "auroc_top1": 0.7319719398371084,
+        "fpr95": 0.8352059925093633,
+        "n_queries": 1023,
+        "n_known": 267,
+        "n_unknown": 756
+      },
+      "M3_D2_detector_crop": {
+        "top1": 0.0684931506849315,
+        "top5": 0.136986301369863,
+        "balanced_top1": 0.058823529411764705,
+        "auroc_top1": 0.6418620849779428,
+        "fpr95": 0.8904109589041096,
+        "n_queries": 191,
+        "n_known": 73,
+        "n_unknown": 118,
+        "detector_misses": 3,
+        "detector_rate": 0.9845360824742269,
+        "n_val_queries_all": 194
+      },
+      "M1_D2_full_frame": {
+        "top1": 0.1643835616438356,
+        "top5": 0.3561643835616438,
+        "balanced_top1": 0.17647058823529413,
+        "auroc_top1": 0.5742103475602853,
+        "fpr95": 0.8904109589041096,
+        "n_queries": 194,
+        "n_known": 73,
+        "n_unknown": 121
+      },
+      "M2_D2_full_frame": {
+        "top1": 0.136986301369863,
+        "top5": 0.3150684931506849,
+        "balanced_top1": 0.18137254901960784,
+        "auroc_top1": 0.6273066908185214,
+        "fpr95": 0.9452054794520548,
+        "n_queries": 194,
+        "n_known": 73,
+        "n_unknown": 121
+      }
+    },
+    "deploy_selection": {
+      "rule": "highest D2 val detector-crop closed top-1 (clean)",
+      "ranking": [
+        {
+          "model": "M3",
+          "top1": 0.0684931506849315
+        },
+        {
+          "model": "M1",
+          "top1": 0.0684931506849315
+        },
+        {
+          "model": "M2",
+          "top1": 0.0547945205479452
+        }
+      ],
+      "chosen": "M3"
+    },
+    "deploy_calibration": {
+      "model": "M3",
+      "dataset": "D2",
+      "condition": "detector_crop",
+      "signal": "top1_sim",
+      "method": "temperature",
+      "T_known": 0.05035112183934525,
+      "T_correct": 1.6712021237166423,
+      "isotonic_known": null,
+      "isotonic_correct": null,
+      "tau": 0.459369,
+      "target_precision": 0.9,
+      "threshold_rule": {
+        "tau": 0.459369,
+        "precision": 0.1111111111111111,
+        "coverage": 0.09424083769633508,
+        "n_accepted": 18,
+        "unknown_rejection": 0.9067796610169492,
+        "target_met": false
+      },
+      "disclaimer": "Research prototype. Assists expert review. Not for enforcement decisions."
+    }
+  }
+}

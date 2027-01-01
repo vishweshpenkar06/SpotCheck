@@ -138,7 +138,7 @@ def train_classifier(seed: int = 42, epochs: int = 6) -> dict:
         ]
     )
     tf_ev = T.Compose([T.Resize((224, 224)), T.ToTensor(), T.Normalize((0.5,) * 3, (0.5,) * 3)])
-    model = timm.create_model("hf-hub:timm/mobilenetv3_large_100", pretrained=True, num_classes=3).to(device)
+    model = timm.create_model("mobilenetv3_large_100", pretrained=True, num_classes=3).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=3e-4)
     lossf = nn.CrossEntropyLoss()
     rng = np.random.default_rng(seed)

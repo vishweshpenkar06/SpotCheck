@@ -23,12 +23,158 @@ Every number below is copied from a JSON file under `results/metrics/`. `NOT RUN
 
 ## E3 — Robustness grid (validation)
 
-NOT RUN — `results/metrics/E3_robustness_summary.json` missing.
+| Dataset | Model | Transform | Top-1 s1 | Top-1 s3 | Top-1 s5 | AUROC s3 |
+|---|---|---|---|---|---|---|
+| D1 | M1 | cctv_preset | 0.180 | 0.041 | 0.000 | 0.511 |
+| D1 | M1 | defocus_blur | 0.345 | 0.045 | 0.011 | 0.544 |
+| D1 | M1 | ir_night | 0.277 | 0.060 | 0.019 | 0.552 |
+| D1 | M1 | jpeg | 0.397 | 0.371 | 0.210 | 0.707 |
+| D1 | M1 | low_light | 0.375 | 0.161 | 0.090 | 0.596 |
+| D1 | M1 | low_res | 0.375 | 0.232 | 0.037 | 0.626 |
+| D1 | M1 | motion_blur | 0.292 | 0.082 | 0.011 | 0.557 |
+| D1 | M1 | occlusion | 0.367 | 0.154 | 0.243 | 0.536 |
+| D1 | M1 | partial_crop | 0.453 | 0.367 | 0.045 | 0.680 |
+| D1 | M2 | cctv_preset | 0.356 | 0.045 | 0.007 | 0.520 |
+| D1 | M2 | defocus_blur | 0.434 | 0.393 | 0.079 | 0.693 |
+| D1 | M2 | ir_night | 0.378 | 0.270 | 0.037 | 0.616 |
+| D1 | M2 | jpeg | 0.434 | 0.419 | 0.352 | 0.692 |
+| D1 | M2 | low_light | 0.427 | 0.348 | 0.176 | 0.645 |
+| D1 | M2 | low_res | 0.427 | 0.397 | 0.277 | 0.696 |
+| D1 | M2 | motion_blur | 0.416 | 0.206 | 0.034 | 0.553 |
+| D1 | M2 | occlusion | 0.408 | 0.307 | 0.247 | 0.600 |
+| D1 | M2 | partial_crop | 0.431 | 0.375 | 0.120 | 0.661 |
 
 ## E4/E5 — Fine-tuning M3 + ablation (validation)
 
-- `E4_m3_vs_baselines_val.json`: NOT RUN
-- `E5_ablation_val.json`: NOT RUN
+### `E4_m3_vs_baselines_val.json`
+```json
+{
+  "note": "D1 M1/M3 numbers are in-domain (pretraining-contaminated, D-002); D2 is clean (full-frame condition).",
+  "seeds": 1,
+  "table": {
+    "D1": {
+      "M1_megadesc_frozen": {
+        "top1": 0.4232209737827715,
+        "top5": 0.5767790262172284,
+        "balanced_top1": 0.2947454844006568,
+        "auroc_top1": 0.724377266512098,
+        "n_queries": 267,
+        "contaminated": true
+      },
+      "M2_dinov2_frozen": {
+        "top1": 0.4232209737827715,
+        "top5": 0.5468164794007491,
+        "balanced_top1": 0.312807881773399,
+        "auroc_top1": 0.7048926936567386,
+        "n_queries": 267,
+        "contaminated": false
+      },
+      "M3_no_aug_seed42": {
+        "top1": 0.4756554307116105,
+        "top5": 0.5880149812734082,
+        "balanced_top1": 0.3497536945812808,
+        "auroc_top1": 0.7319719398371084,
+        "n_queries": 267,
+        "contaminated": true
+      },
+      "M3_degrade_aug_seed42": {
+        "top1": 0.45692883895131087,
+        "top5": 0.5805243445692884,
+        "balanced_top1": 0.32840722495894903,
+        "auroc_top1": 0.7258486415789787,
+        "n_queries": 267,
+        "contaminated": true
+      }
+    },
+    "D2": {
+      "M1_megadesc_frozen": {
+        "top1": 0.1643835616438356,
+        "top5": 0.3561643835616438,
+        "balanced_top1": 0.17647058823529413,
+        "auroc_top1": 0.5742103475602853,
+        "n_queries": 73,
+        "contaminated": false
+      },
+      "M2_dinov2_frozen": {
+        "top1": 0.136986301369863,
+        "top5": 0.3150684931506849,
+        "balanced_top1": 0.18137254901960784,
+        "auroc_top1": 0.6273066908185214,
+        "n_queries": 73,
+        "contaminated": false
+      },
+      "M3_no_aug_seed42": {
+        "top1": 0.1780821917808219,
+        "top5": 0.3287671232876712,
+        "balanced_top1": 0.18137254901960784,
+        "auroc_top1": 0.5849654703951093,
+        "n_queries": 73,
+        "contaminated": false
+      },
+      "M3_degrade_aug_seed42": {
+        "top1": 0.1780821917808219,
+        "top5": 0.3424657534246575,
+        "balanced_top1": 0.18137254901960784,
+        "auroc_top1": 0.5743235593795992,
+        "n_queries": 73,
+        "contaminated": false
+      }
+    }
+  }
+}
+```
+### `E5_ablation_val.json`
+```json
+{
+  "note": "n=1 training seed (seed 42) \u2014 no std reported; D1 is in-domain for M3 (contaminated via M1 init), D2 clean full-frame.",
+  "ablation": {
+    "D1": {
+      "no_aug": {
+        "top1": 0.4756554307116105,
+        "top5": 0.5880149812734082,
+        "balanced_top1": 0.3497536945812808,
+        "auroc_top1": 0.7319719398371084,
+        "n_queries": 267,
+        "contaminated": true
+      },
+      "degrade_aug": {
+        "top1": 0.45692883895131087,
+        "top5": 0.5805243445692884,
+        "balanced_top1": 0.32840722495894903,
+        "auroc_top1": 0.7258486415789787,
+        "n_queries": 267,
+        "contaminated": true
+      },
+      "n_seeds": 1,
+      "delta_top1": -0.018726591760299616,
+      "delta_auroc_top1": -0.006123298258129739,
+      "delta_balanced_top1": -0.021346469622331776
+    },
+    "D2": {
+      "no_aug": {
+        "top1": 0.1780821917808219,
+        "top5": 0.3287671232876712,
+        "balanced_top1": 0.18137254901960784,
+        "auroc_top1": 0.5849654703951093,
+        "n_queries": 73,
+        "contaminated": false
+      },
+      "degrade_aug": {
+        "top1": 0.1780821917808219,
+        "top5": 0.3424657534246575,
+        "balanced_top1": 0.18137254901960784,
+        "auroc_top1": 0.5743235593795992,
+        "n_queries": 73,
+        "contaminated": false
+      },
+      "n_seeds": 1,
+      "delta_top1": 0.0,
+      "delta_auroc_top1": -0.010641911015510042,
+      "delta_balanced_top1": 0.0
+    }
+  }
+}
+```
 
 ## E6/E7/E8 — Open-set signals, calibration, selective prediction (validation)
 
@@ -115,15 +261,49 @@ NOT RUN — `results/metrics/E3_robustness_summary.json` missing.
         "auroc": 0.4459413562775954,
         "fpr_at_95tpr": 0.9863013698630136
       }
+    },
+    "M3_D1": {
+      "top1_sim": {
+        "n_known": 267,
+        "n_unknown": 756,
+        "auroc": 0.7319719398371084,
+        "fpr_at_95tpr": 0.8352059925093633
+      },
+      "margin": {
+        "n_known": 267,
+        "n_unknown": 756,
+        "auroc": 0.6134048708955075,
+        "fpr_at_95tpr": 0.7116104868913857
+      },
+      "softmax_1": {
+        "n_known": 267,
+        "n_unknown": 756,
+        "auroc": 0.6530130987059826,
+        "fpr_at_95tpr": 0.7228464419475655
+      }
+    },
+    "M3_D2": {
+      "top1_sim": {
+        "n_known": 73,
+        "n_unknown": 121,
+        "auroc": 0.5849654703951093,
+        "fpr_at_95tpr": 0.9178082191780822
+      },
+      "margin": {
+        "n_known": 73,
+        "n_unknown": 121,
+        "auroc": 0.5777199139590173,
+        "fpr_at_95tpr": 0.9178082191780822
+      },
+      "softmax_1": {
+        "n_known": 73,
+        "n_unknown": 121,
+        "auroc": 0.5823615985508888,
+        "fpr_at_95tpr": 0.958904109589041
+      }
     }
   },
-  "mean_auroc": {
-    "top1_sim": 0.6576967496369108,
-    "margin": 0.5376017933833079,
-    "softmax_1": 0.5343520906852002
-  },
-  "chosen_signal": "top1_sim"
-}
+  "mean_auroc": 
 ```
 ### `E7_calibration_val.json`
 ```json
@@ -367,16 +547,247 @@ NOT RUN — `results/metrics/E3_robustness_summary.json` missing.
 
 ## Final test evaluation (`make final-eval`, frozen configs, ledgered)
 
-NOT RUN
+| Dataset | Model | Closed top1 | Open AUROC | ECE (calibrated) | AURC | File |
+|---|---|---|---|---|---|---|
+| D1 | M1 | 0.434 | 0.645 | NOT RUN | 0.864 | `final_M1_D1_test.json` |
+| D2 | M1 | 0.103 | 0.596 | NOT RUN | 0.917 | `final_M1_D2_test.json` |
+| D1 | M2 | 0.446 | 0.751 | NOT RUN | 0.830 | `final_M2_D1_test.json` |
+| D2 | M2 | 0.159 | 0.518 | NOT RUN | 0.880 | `final_M2_D2_test.json` |
+| D1 | M3 | 0.446 | 0.614 | NOT RUN | 0.863 | `final_M3_D1_test.json` |
+| D2 | M3 | 0.093 | 0.587 | NOT RUN | 0.914 | `final_M3_D2_test.json` |
+| D2 | M3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN | `final_robustness_D2_M3.json` |
 
 ## E9 — Re-ranking (validation)
-NOT RUN — `E9_rerank_val.json` missing.
+```json
+{
+  "algorithm": "SIFT+RANSAC inliers (kornia LightGlue/LoFTR optional; SIFT used \u2014 no GPU matcher needed)",
+  "matcher": {
+    "nfeatures": 1000,
+    "max_dim": 256,
+    "topk": 10,
+    "topimgs": 2
+  },
+  "baseline_embedder": {
+    "top1": 0.1780821917808219,
+    "top5": 0.3287671232876712,
+    "balanced_top1": 0.18137254901960784,
+    "auroc_top1": 0.5849654703951093,
+    "recall_at_10": 0.4246575342465753,
+    "n_queries": 194,
+    "source_preds": "M3_M3_D2_val_seed42.parquet"
+  },
+  "by_alpha": {
+    "0.0": {
+      "alpha": 0.0,
+      "top1": 0.0,
+      "top5": 0.0684931506849315,
+      "balanced_top1": 0.0,
+      "auroc_top1": 0.5311898562209895,
+      "fpr95": 0.9041095890410958
+    },
+    "0.25": {
+      "alpha": 0.25,
+      "top1": 0.0,
+      "top5": 0.0684931506849315,
+      "balanced_top1": 0.0,
+      "auroc_top1": 0.5275670780029436,
+      "fpr95": 0.9041095890410958
+    },
+    "0.5": {
+      "alpha": 0.5,
+      "top1": 0.0136986301369863,
+      "top5": 0.0958904109589041,
+      "balanced_top1": 0.014705882352941176,
+      "auroc_top1": 0.5243971470621532,
+      "fpr95": 0.9041095890410958
+    },
+    "0.75": {
+      "alpha": 0.75,
+      "top1": 0.0821917808219178,
+      "top5": 0.2054794520547945,
+      "balanced_top1": 0.10294117647058823,
+      "auroc_top1": 0.5519076191554398,
+      "fpr95": 0.9041095890410958
+    },
+    "1.0": {
+      "alpha": 1.0,
+      "top1": 0.1780821917808219,
+      "top5": 0.3287671232876712,
+      "balanced_top1": 0.18137254901960784,
+      "auroc_top1": 0.5849654703951093,
+      "fpr95": 0.9178082191780822
+    }
+  },
+  "note": "validation (D2); reranked predictions for alpha=0.5 saved as RERANK_*.parquet"
+}
+```
 
 ## E10 — Crop comparison (validation)
-NOT RUN — `E10_crop_comparison_val.json` missing.
+```json
+{
+  "generated_at": "2027-01-01T10:36:13Z",
+  "detector": "checkpoints/detector_best.pt",
+  "conditions": {
+    "M1_D1_detector_crop": {
+      "top1": 0.4448669201520912,
+      "top5": 0.5779467680608364,
+      "balanced_top1": 0.3213333333333333,
+      "auroc_top1": 0.7274524714828897,
+      "fpr95": 0.9011406844106464,
+      "n_queries": 1013,
+      "n_known": 263,
+      "n_unknown": 750,
+      "detector_misses": 10,
+      "detector_rate": 0.9902248289345064,
+      "n_val_queries_all": 1023
+    },
+    "M1_D1_full_frame": {
+      "top1": 0.14232209737827714,
+      "top5": 0.2546816479400749,
+      "balanced_top1": 0.10295566502463054,
+      "auroc_top1": 0.5244832847829103,
+      "fpr95": 0.9288389513108615,
+      "n_queries": 1023,
+      "n_known": 267,
+      "n_unknown": 756,
+      "detector_misses": 0,
+      "detector_rate": 1.0,
+      "n_val_queries_all": 1023
+    },
+    "M1_D1_gt_crop": {
+      "top1": 0.4232209737827715,
+      "top5": 0.5767790262172284,
+      "balanced_top1": 0.2947454844006568,
+      "auroc_top1": 0.724377266512098,
+      "fpr95": 0.8764044943820225,
+      "n_queries": 1023,
+      "n_known": 267,
+      "n_unknown": 756
+    },
+    "M1_D2_detector_crop": {
+      "top1": 0.0684931506849315,
+      "top5": 0.1232876712328767,
+      "balanced_top1": 0.058823529411764705,
+      "auroc_top1": 0.6211980496865568,
+      "fpr95": 0.8356164383561644,
+      "n_queries": 191,
+      "n_known": 73,
+      "n_unknown": 118,
+      "detector_misses": 3,
+      "detector_rate": 0.9845360824742269,
+      "n_val_queries_all": 194
+    },
+    "M2_D1_detector_crop": {
+      "top1": 0.41064638783269963,
+      "top5": 0.5665399239543726,
+      "balanced_top1": 0.30633333333333335,
+      "auroc_top1": 0.7038174904942965,
+      "fpr95": 0.7604562737642585,
+      "n_queries": 1013,
+      "n_known": 263,
+      "n_unknown": 750,
+      "detector_misses": 10,
+      "detector_rate": 0.9902248289345064,
+      "n_val_queries_all": 1023
+    },
+    "M2_D1_full_frame": {
+      "top1": 0.26217228464419473,
+      "top5": 0.45692883895131087,
+      "balanced_top1": 0.17619047619047618,
+      "auroc_top1": 0.5830187464082596,
+      "fpr95": 0.9325842696629213,
+      "n_queries": 1023,
+      "n_known": 267,
+      "n_unknown": 756,
+      "detector_misses": 0,
+      "detector_rate": 1.0,
+      "n_val_queries_all": 1023
+    },
+    "M2_D1_gt_crop": {
+      "top1": 0.4232209737827715,
+      "top5": 0.5468164794007491,
+      "balanced_top1": 0.312807881773399,
+      "auroc_top1": 0.
+```
 
 ## E11 — Cross-dataset D1→D2
-NOT RUN — `E11_d1_to_d2_val.json` missing.
+```json
+{
+  "note": "Train D1 (leopard crops) \u2192 evaluate D2 (clean, full camera-trap frames) and D1 test (in-domain; contaminated for M1/M3). Reverse D2\u2192D1 not run (D2 is tiny). D2 has no GT boxes: full-frame and detector-crop conditions are reported separately.",
+  "table": {
+    "M1": {
+      "D2_test_full_frame": {
+        "top1": 0.102803738317757,
+        "top5": 0.32710280373831774,
+        "balanced_top1": 0.10208333333333335,
+        "auroc": 0.5959266443308059,
+        "n": 107,
+        "source": "final_M1_D2_test.json"
+      },
+      "D1_test_in_domain_contaminated": {
+        "top1": 0.43410852713178294,
+        "auroc": 0.645448653133183,
+        "n": 258,
+        "source": "final_M1_D1_test.json"
+      },
+      "D2_val_detector_crop": {
+        "top1": 0.0684931506849315,
+        "top5": 0.1232876712328767,
+        "balanced_top1": 0.058823529411764705,
+        "auroc_top1": 0.6211980496865568,
+        "fpr95": 0.8356164383561644,
+        "n_queries": 191,
+        "n_known": 73,
+        "n_unknown": 118,
+        "detector_misses": 3,
+        "detector_rate": 0.9845360824742269,
+        "n_val_queries_all": 194,
+        "source": "E10_crop_comparison_val.json"
+      }
+    },
+    "M2": {
+      "D2_test_full_frame": {
+        "top1": 0.1588785046728972,
+        "top5": 0.308411214953271,
+        "balanced_top1": 0.15435606060606058,
+        "auroc": 0.5175454064538882,
+        "n": 107,
+        "source": "final_M2_D2_test.json"
+      },
+      "D1_test_in_domain_contaminated": {
+        "top1": 0.44573643410852715,
+        "auroc": 0.7508387130227373,
+        "n": 258,
+        "source": "final_M2_D1_test.json"
+      },
+      "D2_val_detector_crop": {
+        "top1": 0.0547945205479452,
+        "top5": 0.1643835616438356,
+        "balanced_top1": 0.06372549019607843,
+        "auroc_top1": 0.6023914557696772,
+        "fpr95": 0.9178082191780822,
+        "n_queries": 191,
+        "n_known": 73,
+        "n_unknown": 118,
+        "detector_misses": 3,
+        "detector_rate": 0.9845360824742269,
+        "n_val_queries_all": 194,
+        "source": "E10_crop_comparison_val.json"
+      }
+    },
+    "M3": {
+      "D2_test_full_frame": {
+        "top1": 0.09345794392523364,
+        "top5": 0.308411214953271,
+        "balanced_top1": 0.10113636363636364,
+        "auroc": 0.5872861929113031,
+        "n": 107,
+        "source": "final_M3_D2_test.json"
+      },
+      "D1_test_in_domain_contaminated": {
+        "top1": 0.44573643410852715,
+        "auroc": 0.6
+```
 
 ## Detector (YOLO) — validation
 NOT RUN

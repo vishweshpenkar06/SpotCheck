@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from spotcheck.live_spike import build_synthetic_clip  # noqa: E402
+from live_spike import build_synthetic_clip  # noqa: E402
 
 from spotcheck.detect.draw import draw_detections  # noqa: E402
 from spotcheck.utils.logging import now_iso  # noqa: E402
@@ -87,7 +87,7 @@ def run_offline_loop(ident, clip: Path, every: int = 3, max_frames: int = 0) -> 
         "timestamp": now_iso(),
     }
     # freeze & identify on best frame through the real pipeline
-    if best.get("frame"):
+    if best.get("frame") is not None:
         t1 = time.perf_counter()
         results = ident.identify(Image.fromarray(best["frame"]))
         identify_ms.append((time.perf_counter() - t1) * 1000.0)

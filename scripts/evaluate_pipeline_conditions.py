@@ -77,6 +77,13 @@ def gallery_embs(model: str, dataset: str):
     return {r: i for i, r in enumerate(row_ids)}, embs
 
 
+def embed_chunks(emb_model, imgs, bs: int = 32) -> np.ndarray:
+    out = []
+    for i in range(0, len(imgs), bs):
+        out.append(emb_model.embed_images(imgs[i : i + bs]))
+    return np.concatenate(out, axis=0)
+
+
 def metrics_summary(preds: pd.DataFrame) -> dict:
     c = M.closed_set_metrics(preds)
     o = M.open_set_metrics(preds, "top1_sim")
@@ -132,7 +139,7 @@ def run_condition(
             keep_idx.append(i)
     if not imgs:
         return None, {"error": "no queries", "detector_misses": n_miss, "n_queries": int(len(q))}
-    e = emb_model.embed_images(imgs)
+    e = embed_chunks(emb_model, imgs, 32)
     qq = q.loc[keep_idx].reset_index(drop=True)
     preds = H.score_queries(
         e,
@@ -165,15 +172,37 @@ def main() -> None:
     det = Detector(weights=w, conf=0.25)
     out: dict = {"generated_at": now_iso(), "detector": w, "conditions": {}}
     t0 = time.time()
+
     for model in args.models:
         for ds in args.datasets:
             conds = ["detector_crop"] if ds == "D2" else ["detector_crop", "full_frame"]
             for cond in conds:
+                p_saved = PRED / f"E10_{model}_{ds}_{cond}_val_seed{args.seed}.parquet"
+                if p_saved.exists():
+                    preds = pd.read_parquet(p_saved)
+                    s = metrics_summary(preds)
+                    q_all = len(D.load_dataset(ds, args.seed).query("split in ['val_known','u_val']"))
+                    s["detector_misses"] = int(max(0, q_all - len(preds)))
+                    s["detector_rate"] = float(len(preds) / max(1, q_all))
+                    s["n_val_queries_all"] = int(q_all)
+                    out["conditions"][f"{model}_{ds}_{cond}"] = s
+                    log.info(
+                        "E10 %s %s %s (resumed from saved preds) -> %s",
+                        model,
+                        ds,
+                        cond,
+                        {
+                            k: (round(v, 3) if isinstance(v, float) else v)
+                            for k, v in s.items()
+                            if k in ("top1", "auroc_top1", "detector_rate")
+                        },
+                    )
+                    continue
                 log.info("E10 %s %s %s", model, ds, cond)
                 preds, s = run_condition(model, ds, cond, det, args.seed)
                 out["conditions"][f"{model}_{ds}_{cond}"] = s
                 if preds is not None:
-                    H.save_preds(preds, PRED / f"E10_{model}_{ds}_{cond}_val_seed{args.seed}.parquet")
+                    H.save_preds(preds, p_saved)
                 log.info(
                     "  -> %s",
                     {
@@ -208,6 +237,21 @@ def main() -> None:
 
     # deploy calibration on D2 detector-crop predictions for chosen embedder
     if args.write_deploy_calibration:
+        if args.deploy_model == "auto":
+            ranked = []
+            for m in args.models:
+                t1 = out["conditions"].get(f"{m}_D2_detector_crop", {}).get("top1")
+                if t1 is not None:
+                    ranked.append((float(t1), m))
+            if not ranked:
+                raise SystemExit("no D2 detector-crop conditions available for auto deploy selection")
+            ranked.sort(reverse=True)
+            args.deploy_model = ranked[0][1]
+            out["deploy_selection"] = {
+                "rule": "highest D2 val detector-crop closed top-1 (clean)",
+                "ranking": [{"model": m, "top1": t} for t, m in ranked],
+                "chosen": args.deploy_model,
+            }
         preds_path = PRED / f"E10_{args.deploy_model}_D2_detector_crop_val_seed{args.seed}.parquet"
         if preds_path.exists():
             preds = pd.read_parquet(preds_path)
@@ -221,7 +265,7 @@ def main() -> None:
             tk = cal.fit_temperature_known(cand_scores, y_known)
             tidx = np.array(
                 [
-                    list(list(c).index(str(i))) if str(i) in list(c) else -1
+                    list(c).index(str(i)) if str(i) in list(c) else -1
                     for c, i in zip(
                         preds.loc[~is_unknown, "cand_ids"], preds.loc[~is_unknown, "identity"], strict=False
                     )
@@ -252,6 +296,17 @@ def main() -> None:
             cands = json.loads(cands_path.read_text())
             cands["candidates"][f"{args.deploy_model}_D2det"] = dep
             cands_path.write_text(json.dumps(cands, indent=2))
+            import re
+
+            pipe = ROOT / "configs/pipeline.yaml"
+            if pipe.exists():
+                txt = pipe.read_text()
+                txt = re.sub(r"^embedder:.*$", f"embedder: {args.deploy_model}", txt, flags=re.M)
+                ck = "checkpoints/m3_degrade_aug_seed42.pt" if args.deploy_model == "M3" else "null"
+                txt = re.sub(r"^checkpoint:.*$", f"checkpoint: {ck}", txt, flags=re.M)
+                pipe.write_text(txt)
+            out["deploy_calibration"] = dep
+            write_result(MET / "E10_crop_comparison_val.json", {"meta": meta, "summary": out})
             log.info(
                 "deploy calibration written for %s D2 detector-crop: tau=%s target_met=%s precision=%s coverage=%s",
                 args.deploy_model,

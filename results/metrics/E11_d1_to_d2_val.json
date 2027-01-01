@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "E11_ALL_D2_test_seed42_20270101T104339",
+    "experiment": "E11",
+    "model": "ALL",
+    "dataset": "D2",
+    "split": "test",
+    "split_hash": "sha256:3d4227e7a867dd92c9b2d6db5752cdd3d91a7bd8b7042c2f47cbed96691ade69",
+    "seed": 42,
+    "config_hash": "sha256:ee456970708d38576973e4ff23b291f6cc8483725c1bb8baf360f6888be50bf0",
+    "commit": "d74a700",
+    "timestamp": "2027-01-01T10:43:39Z",
+    "command": "python scripts/make_e11.py"
+  },
+  "summary": {
+    "note": "Train D1 (leopard crops) \u2192 evaluate D2 (clean, full camera-trap frames) and D1 test (in-domain; contaminated for M1/M3). Reverse D2\u2192D1 not run (D2 is tiny). D2 has no GT boxes: full-frame and detector-crop conditions are reported separately.",
+    "table": {
+      "M1": {
+        "D2_test_full_frame": {
+          "top1": 0.102803738317757,
+          "top5": 0.32710280373831774,
+          "balanced_top1": 0.10208333333333335,
+          "auroc": 0.5959266443308059,
+          "n": 107,
+          "source": "final_M1_D2_test.json"
+        },
+        "D1_test_in_domain_contaminated": {
+          "top1": 0.43410852713178294,
+          "auroc": 0.645448653133183,
+          "n": 258,
+          "source": "final_M1_D1_test.json"
+        },
+        "D2_val_detector_crop": {
+          "top1": 0.0684931506849315,
+          "top5": 0.1232876712328767,
+          "balanced_top1": 0.058823529411764705,
+          "auroc_top1": 0.6211980496865568,
+          "fpr95": 0.8356164383561644,
+          "n_queries": 191,
+          "n_known": 73,
+          "n_unknown": 118,
+          "detector_misses": 3,
+          "detector_rate": 0.9845360824742269,
+          "n_val_queries_all": 194,
+          "source": "E10_crop_comparison_val.json"
+        }
+      },
+      "M2": {
+        "D2_test_full_frame": {
+          "top1": 0.1588785046728972,
+          "top5": 0.308411214953271,
+          "balanced_top1": 0.15435606060606058,
+          "auroc": 0.5175454064538882,
+          "n": 107,
+          "source": "final_M2_D2_test.json"
+        },
+        "D1_test_in_domain_contaminated": {
+          "top1": 0.44573643410852715,
+          "auroc": 0.7508387130227373,
+          "n": 258,
+          "source": "final_M2_D1_test.json"
+        },
+        "D2_val_detector_crop": {
+          "top1": 0.0547945205479452,
+          "top5": 0.1643835616438356,
+          "balanced_top1": 0.06372549019607843,
+          "auroc_top1": 0.6023914557696772,
+          "fpr95": 0.9178082191780822,
+          "n_queries": 191,
+          "n_known": 73,
+          "n_unknown": 118,
+          "detector_misses": 3,
+          "detector_rate": 0.9845360824742269,
+          "n_val_queries_all": 194,
+          "source": "E10_crop_comparison_val.json"
+        }
+      },
+      "M3": {
+        "D2_test_full_frame": {
+          "top1": 0.09345794392523364,
+          "top5": 0.308411214953271,
+          "balanced_top1": 0.10113636363636364,
+          "auroc": 0.5872861929113031,
+          "n": 107,
+          "source": "final_M3_D2_test.json"
+        },
+        "D1_test_in_domain_contaminated": {
+          "top1": 0.44573643410852715,
+          "auroc": 0.6139820072074875,
+          "n": 258,
+          "source": "final_M3_D1_test.json"
+        },
+        "D2_val_detector_crop": {
+          "top1": 0.0684931506849315,
+          "top5": 0.136986301369863,
+          "balanced_top1": 0.058823529411764705,
+          "auroc_top1": 0.6418620849779428,
+          "fpr95": 0.8904109589041096,
+          "n_queries": 191,
+          "n_known": 73,
+          "n_unknown": 118,
+          "detector_misses": 3,
+          "detector_rate": 0.9845360824742269,
+          "n_val_queries_all": 194,
+          "source": "E10_crop_comparison_val.json"
+        }
+      }
+    }
+  }
+}

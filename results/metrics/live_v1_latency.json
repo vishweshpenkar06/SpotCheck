@@ -1,0 +1,101 @@
+{
+  "frames": 151,
+  "clip_fps": 12.0,
+  "loop_fps": 42.67202226432335,
+  "detect_ms_median": 22.714338500009035,
+  "detect_ms_p95": 30.128457750470254,
+  "n_fresh_detect_frames": 110,
+  "best_conf": 0.7945116758346558,
+  "timestamp": "2027-01-01T10:42:58Z",
+  "freeze_result": {
+    "status": "UNKNOWN",
+    "top_candidates": [
+      {
+        "individual_id": "9ec659d2-2183-4f55-8882-1fe87e13d5f4",
+        "score": 0.6303,
+        "confidence": 0.0062
+      },
+      {
+        "individual_id": "93628969-5284-4115-b362-137abf93aacb",
+        "score": 0.5837,
+        "confidence": 0.0062
+      },
+      {
+        "individual_id": "e19c3dc4-0122-4c0a-be99-fbdb3e4741ef",
+        "score": 0.5413,
+        "confidence": 0.0062
+      }
+    ],
+    "timings_ms": {
+      "detect": 20.93,
+      "embed": 235.52,
+      "search": 16.01,
+      "explain": 200.88,
+      "total": 474.99
+    },
+    "model_version": "M3-fbee1dcb-calib-D2",
+    "unknown_threshold": 0.4594,
+    "has_match_view": true
+  },
+  "identify_ms": 475.39491499992437,
+  "peak_vram_mb": 174.2,
+  "offline": {
+    "frames": 151,
+    "clip_fps": 12.0,
+    "loop_fps": 42.67202226432335,
+    "detect_ms_median": 22.714338500009035,
+    "detect_ms_p95": 30.128457750470254,
+    "n_fresh_detect_frames": 110,
+    "best_conf": 0.7945116758346558,
+    "timestamp": "2027-01-01T10:42:58Z",
+    "freeze_result": {
+      "status": "UNKNOWN",
+      "top_candidates": [
+        {
+          "individual_id": "9ec659d2-2183-4f55-8882-1fe87e13d5f4",
+          "score": 0.6303,
+          "confidence": 0.0062
+        },
+        {
+          "individual_id": "93628969-5284-4115-b362-137abf93aacb",
+          "score": 0.5837,
+          "confidence": 0.0062
+        },
+        {
+          "individual_id": "e19c3dc4-0122-4c0a-be99-fbdb3e4741ef",
+          "score": 0.5413,
+          "confidence": 0.0062
+        }
+      ],
+      "timings_ms": {
+        "detect": 20.93,
+        "embed": 235.52,
+        "search": 16.01,
+        "explain": 200.88,
+        "total": 474.99
+      },
+      "model_version": "M3-fbee1dcb-calib-D2",
+      "unknown_threshold": 0.4594,
+      "has_match_view": true
+    },
+    "identify_ms": 475.39491499992437,
+    "peak_vram_mb": 174.2
+  },
+  "http": {
+    "live_page_status": 200,
+    "has_disclaimer": true,
+    "csp": true,
+    "upload_status": 200,
+    "source_status": 200,
+    "status_live": "live",
+    "fps_reported": 4.0,
+    "freeze_status": 200,
+    "freeze_result_status": "NO_LEOPARD",
+    "freeze_has_match_view": false,
+    "freeze_runtime_sec": 24.2,
+    "resume_status": 200,
+    "snapshot_status": 200,
+    "stop_status": 200,
+    "version": "M3-fbee1dcb-calib-D2"
+  }
+}

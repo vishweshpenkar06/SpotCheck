@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "meta": {
-    "run_id": "viewpoint_ALL_D1_val_seed42_20270101T101225",
+    "run_id": "viewpoint_ALL_D1_val_seed42_20270101T103708",
     "experiment": "viewpoint",
     "model": "ALL",
     "dataset": "D1",
     "split": "val",
     "split_hash": "sha256:42f98005982a3e81f342b3788b5099e51f4173848e12db221cdfbf80ae417f3b",
     "seed": 42,
-    "config_hash": "sha256:b2fdcafd8164990d7bd341d350796d5b4a1c2822d24e057c45d3ed213255877b",
-    "commit": "2231329",
-    "timestamp": "2027-01-01T10:12:25Z",
+    "config_hash": "sha256:ee456970708d38576973e4ff23b291f6cc8483725c1bb8baf360f6888be50bf0",
+    "commit": "d74a700",
+    "timestamp": "2027-01-01T10:37:08Z",
     "command": "python scripts/viewpoint_eval.py"
   },
   "summary": {
@@ -114,7 +114,81 @@
         }
       }
     },
-    "classifier": {},
-    "predicted_policy": {}
+    "classifier": {
+      "val_accuracy": 0.8314606741573034,
+      "n_val": 267,
+      "classes": [
+        "left",
+        "right",
+        "other"
+      ],
+      "confusion_matrix": [
+        [
+          72,
+          4,
+          7
+        ],
+        [
+          10,
+          106,
+          12
+        ],
+        [
+          5,
+          7,
+          44
+        ]
+      ]
+    },
+    "predicted_policy": {
+      "M1": {
+        "name": "predicted viewpoint (conf>=0.8) restriction",
+        "top1": 0.3857677902621723,
+        "top5": 0.5280898876404494,
+        "balanced_top1": 0.2545155993431855,
+        "auroc": 0.7059082892416225,
+        "per_viewpoint": {
+          "left": {
+            "n": 83,
+            "top1": 0.21686746987951808,
+            "balanced_top1": 0.1759259259259259
+          },
+          "right": {
+            "n": 128,
+            "top1": 0.4453125,
+            "balanced_top1": 0.2826086956521739
+          },
+          "other": {
+            "n": 56,
+            "top1": 0.5,
+            "balanced_top1": 0.375
+          }
+        }
+      },
+      "M2": {
+        "name": "predicted viewpoint (conf>=0.8) restriction",
+        "top1": 0.40074906367041196,
+        "top5": 0.5243445692883895,
+        "balanced_top1": 0.2922824302134647,
+        "auroc": 0.6940431603352951,
+        "per_viewpoint": {
+          "left": {
+            "n": 83,
+            "top1": 0.30120481927710846,
+            "balanced_top1": 0.26157407407407407
+          },
+          "right": {
+            "n": 128,
+            "top1": 0.453125,
+            "balanced_top1": 0.30434782608695654
+          },
+          "other": {
+            "n": 56,
+            "top1": 0.42857142857142855,
+            "balanced_top1": 0.36363636363636365
+          }
+        }
+      }
+    }
   }
 }

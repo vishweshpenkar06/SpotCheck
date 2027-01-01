@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "E9_M3+M4_D2_val_seed42_20270101T104226",
+    "experiment": "E9",
+    "model": "M3+M4",
+    "dataset": "D2",
+    "split": "val",
+    "split_hash": "sha256:3d4227e7a867dd92c9b2d6db5752cdd3d91a7bd8b7042c2f47cbed96691ade69",
+    "seed": 42,
+    "config_hash": "sha256:ee456970708d38576973e4ff23b291f6cc8483725c1bb8baf360f6888be50bf0",
+    "commit": "d74a700",
+    "timestamp": "2027-01-01T10:42:26Z",
+    "command": "scripts/run_rerank.py --model M3 --dataset D2 --max-queries 0"
+  },
+  "summary": {
+    "algorithm": "SIFT+RANSAC inliers (kornia LightGlue/LoFTR optional; SIFT used \u2014 no GPU matcher needed)",
+    "matcher": {
+      "nfeatures": 1000,
+      "max_dim": 256,
+      "topk": 10,
+      "topimgs": 2
+    },
+    "baseline_embedder": {
+      "top1": 0.1780821917808219,
+      "top5": 0.3287671232876712,
+      "balanced_top1": 0.18137254901960784,
+      "auroc_top1": 0.5849654703951093,
+      "recall_at_10": 0.4246575342465753,
+      "n_queries": 194,
+      "source_preds": "M3_M3_D2_val_seed42.parquet"
+    },
+    "by_alpha": {
+      "0.0": {
+        "alpha": 0.0,
+        "top1": 0.0,
+        "top5": 0.0684931506849315,
+        "balanced_top1": 0.0,
+        "auroc_top1": 0.5311898562209895,
+        "fpr95": 0.9041095890410958
+      },
+      "0.25": {
+        "alpha": 0.25,
+        "top1": 0.0,
+        "top5": 0.0684931506849315,
+        "balanced_top1": 0.0,
+        "auroc_top1": 0.5275670780029436,
+        "fpr95": 0.9041095890410958
+      },
+      "0.5": {
+        "alpha": 0.5,
+        "top1": 0.0136986301369863,
+        "top5": 0.0958904109589041,
+        "balanced_top1": 0.014705882352941176,
+        "auroc_top1": 0.5243971470621532,
+        "fpr95": 0.9041095890410958
+      },
+      "0.75": {
+        "alpha": 0.75,
+        "top1": 0.0821917808219178,
+        "top5": 0.2054794520547945,
+        "balanced_top1": 0.10294117647058823,
+        "auroc_top1": 0.5519076191554398,
+        "fpr95": 0.9041095890410958
+      },
+      "1.0": {
+        "alpha": 1.0,
+        "top1": 0.1780821917808219,
+        "top5": 0.3287671232876712,
+        "balanced_top1": 0.18137254901960784,
+        "auroc_top1": 0.5849654703951093,
+        "fpr95": 0.9178082191780822
+      }
+    },
+    "note": "validation (D2); reranked predictions for alpha=0.5 saved as RERANK_*.parquet"
+  }
+}

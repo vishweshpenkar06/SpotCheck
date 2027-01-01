@@ -34,7 +34,7 @@ class LiveStreamManager:
         upload_dir: Path | None = None,
         out_dir: Path | None = None,
         max_stream_seconds: int = MAX_STREAM_SECONDS,
-        detect_budget_s: float = 0.2,
+        detect_budget_s: float = 0.06,
         capture_factory: Callable[[Any], Any] | None = None,
         source_value_fn: Callable[[SourceSpec], Any] | None = None,
     ):

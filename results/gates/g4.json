@@ -1,0 +1,50 @@
+{
+  "gate": "4",
+  "passed": true,
+  "commit": "d74a700",
+  "timestamp": "2027-01-01T10:53:34Z",
+  "criteria": [
+    {
+      "id": "G4.1",
+      "desc": "E6 signals",
+      "status": "PASS",
+      "evidence": "results/metrics/E6_confidence_signals_val.json (1 matches)"
+    },
+    {
+      "id": "G4.2",
+      "desc": "E7 calibration",
+      "status": "PASS",
+      "evidence": "results/metrics/E7_calibration_val.json (1 matches)"
+    },
+    {
+      "id": "G4.3",
+      "desc": "E8 selective",
+      "status": "PASS",
+      "evidence": "results/metrics/E8_selective_val.json (1 matches)"
+    },
+    {
+      "id": "G4.4",
+      "desc": "final eval JSONs",
+      "status": "PASS",
+      "evidence": "results/metrics/final_*.json (7 matches)"
+    },
+    {
+      "id": "G4.5",
+      "desc": "failure analysis",
+      "status": "PASS",
+      "evidence": "docs/FAILURE_ANALYSIS.md (1 matches)"
+    },
+    {
+      "id": "G4.6",
+      "desc": "failures json",
+      "status": "PASS",
+      "evidence": "results/failures/failures.json (1 matches)"
+    },
+    {
+      "id": "G4.tests",
+      "desc": "test suite passes",
+      "status": "PASS",
+      "evidence": "................................................................         [100%]"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "gate": "5b",
+  "passed": true,
+  "commit": "d74a700",
+  "timestamp": "2027-01-01T10:54:51Z",
+  "criteria": [
+    {
+      "id": "G5B.1",
+      "desc": "E9 rerank",
+      "status": "PASS",
+      "evidence": "results/metrics/E9_rerank_val.json (1 matches)"
+    },
+    {
+      "id": "G5B.2",
+      "desc": "E11 cross-dataset",
+      "status": "PASS",
+      "evidence": "results/metrics/E11_d1_to_d2_val.json (1 matches)"
+    },
+    {
+      "id": "G5B.3",
+      "desc": "match examples >= 20",
+      "status": "PASS",
+      "evidence": "results/figures/match_examples/*.png (20 matches)"
+    },
+    {
+      "id": "G5B.tests",
+      "desc": "test suite passes",
+      "status": "PASS",
+      "evidence": "................................................................         [100%]"
+    }
+  ]
+}

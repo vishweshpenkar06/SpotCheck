@@ -98,7 +98,19 @@ def get_test_preds(model: str, dataset: str, seed: int = 42) -> pd.DataFrame:
 
         emb_model = TimmEmbedder("M3", checkpoint=cks[0])
         # gallery embeddings from train cache (train+val cache is keyed by row_id)
+        from PIL import Image
+
         from spotcheck.models.base import load_embeddings
+
+        def embed(rows):
+            imgs = []
+            for _, r in rows.iterrows():
+                with Image.open(D.crop_path(r, 256)) as im:
+                    imgs.append(im.convert("RGB").copy())
+            out = []
+            for i in range(0, len(imgs), 32):
+                out.append(emb_model.embed_images(imgs[i : i + 32]))
+            return np.concatenate(out, axis=0)
 
         cache = sorted(glob.glob(str(EMB / "M3_*_D1_crops256.parquet")))
         if dataset == "D1" and cache:
@@ -106,15 +118,6 @@ def get_test_preds(model: str, dataset: str, seed: int = 42) -> pd.DataFrame:
             order = {r: i for i, r in enumerate(row_ids)}
             ge = embs[[order[r] for r in g["row_id"]]]
         else:
-            from PIL import Image
-
-            def embed(rows):
-                imgs = []
-                for _, r in rows.iterrows():
-                    with Image.open(D.crop_path(r, 256)) as im:
-                        imgs.append(im.convert("RGB").copy())
-                return emb_model.embed_images(imgs)
-
             ge = embed(g)
         qe = embed(q)
     else:
@@ -202,11 +205,13 @@ def failure_analysis(model: str, dataset: str, preds: pd.DataFrame, conf: np.nda
     is_unknown = preds["is_unknown"].astype(bool).to_numpy()
     top1 = preds["top1"].astype(str).to_numpy()
     truth = preds["identity"].astype(str).to_numpy()
-    accepted_wrong = (~is_unknown) & (conf >= tau) & (top1 != truth)
-    err = preds[accepted_wrong].copy()
-    err["conf"] = conf[accepted_wrong]
-    err["top1_correct"] = False
-    total_errors = int(len(err))
+    all_wrong = (~is_unknown) & (top1 != truth)
+    accepted_wrong_mask = all_wrong & (conf >= tau)
+    err = preds[all_wrong].copy()
+    err["conf"] = conf[all_wrong]
+    err["accepted"] = conf[all_wrong] >= tau
+    total_errors = int(accepted_wrong_mask.sum())
+    wrong_total = int(all_wrong.sum())
     total_unknown = int(is_unknown.sum())
     unknown_accepted = int((is_unknown & (conf >= tau)).sum())
     known_abstained = int(((~is_unknown) & (conf < tau)).sum())
@@ -243,6 +248,7 @@ def failure_analysis(model: str, dataset: str, preds: pd.DataFrame, conf: np.nda
                 "top1_sim": round(float(row["top1_sim"]), 4),
                 "top2": row["top2"],
                 "top2_sim": round(float(row["top2_sim"]), 4),
+                "accepted_by_abstention": bool(row.get("accepted", False)),
                 "viewpoint": (
                     None
                     if meta_row is None or pd.isna(meta_row.get("viewpoint"))
@@ -256,11 +262,12 @@ def failure_analysis(model: str, dataset: str, preds: pd.DataFrame, conf: np.nda
         "model": model,
         "dataset": dataset,
         "tau": float(tau),
-        "selection_rule": "accepted (p_known >= tau) known queries with wrong top-1; per-identity sorted by p_known desc, round-robin across identities; top 20",
+        "selection_rule": "known queries with wrong top-1 (accepted or abstained), per-identity sorted by p_known desc, round-robin across identities; top 20",
         "census": {
             "n_test_queries": int(len(preds)),
             "n_known": int((~is_unknown).sum()),
             "n_unknown": int(total_unknown),
+            "known_wrong_total": wrong_total,
             "accepted_known_wrong": total_errors,
             "unknown_accepted_as_known": unknown_accepted,
             "known_abstained": known_abstained,
@@ -279,14 +286,14 @@ def failure_analysis(model: str, dataset: str, preds: pd.DataFrame, conf: np.nda
         "## Census",
         "",
         f"- test queries: {payload['census']['n_test_queries']} (known {payload['census']['n_known']}, unknown {payload['census']['n_unknown']})",
-        f"- accepted known wrong (p_known >= tau): **{total_errors}**",
+        f"- accepted known wrong (p_known >= tau): **{total_errors}** (of {wrong_total} known-wrong queries)",
         f"- unknown accepted as a known identity (p_known >= tau): **{unknown_accepted}**",
         f"- known queries abstained: **{known_abstained}**",
         "",
         "## Selected 20 failures",
         "",
-        "| # | true id | predicted | p_known | top1 sim | top2 sim | viewpoint | day/night guess |",
-        "|---|---|---|---|---|---|---|---|",
+        "| # | true id | predicted | p_known | accepted? | top1 sim | top2 sim | viewpoint | day/night guess |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for r in out_rows:
         lines.append(
@@ -328,35 +335,56 @@ def final_robustness(model: str, cand: dict, dataset: str, cfg: dict, seed: int 
     sdf = D.load_dataset(dataset, seed)
     g = sdf[sdf["split"] == "train"].reset_index(drop=True)
     q = sdf[sdf["split"].isin(D.TEST_SPLITS)].reset_index(drop=True)
+    import glob as _glob
+
+    from PIL import Image
+
     from spotcheck.models.base import load_embeddings
     from spotcheck.models.frozen import FrozenEmbedder
 
-    if model not in ("M1", "M2"):
-        append_ledger(
-            {
-                "event": "final_robustness_skipped",
-                "model": model,
-                "dataset": dataset,
-                "reason": "not implemented for M3 in this run",
-            }
-        )
-        return
-    size = 256 if model == "M1" else 512
-    row_ids, embs = load_embeddings(EMB / f"{model}_{dataset}_crops{size}.parquet")
-    order = {r: i for i, r in enumerate(row_ids)}
-    ge = embs[[order[r] for r in g["row_id"]]]
-    embedder = FrozenEmbedder(model)
-    from PIL import Image
+    if model in ("M1", "M2"):
+        size = 256 if model == "M1" else 512
+        row_ids, embs = load_embeddings(EMB / f"{model}_{dataset}_crops{size}.parquet")
+        order = {r: i for i, r in enumerate(row_ids)}
+        ge = embs[[order[r] for r in g["row_id"]]]
+        embedder = FrozenEmbedder(model)
+        q_paths = [D.crop_path(r, size) for _, r in q.iterrows()]
+    else:
+        cks = sorted(_glob.glob(str(ROOT / "checkpoints/m3_degrade_aug_seed42.pt")))
+        if not cks:
+            append_ledger(
+                {
+                    "event": "final_robustness_skipped",
+                    "model": model,
+                    "dataset": dataset,
+                    "reason": "M3 checkpoint missing",
+                }
+            )
+            return
+        from spotcheck.pipeline import TimmEmbedder
+
+        embedder = TimmEmbedder("M3", checkpoint=cks[0])
+        caches = sorted(_glob.glob(str(EMB / f"M3_*_{dataset}_crops256.parquet")))
+        row_ids, embs = load_embeddings(caches[0])
+        order = {r: i for i, r in enumerate(row_ids)}
+        ge = embs[[order[r] for r in g["row_id"]]]
+        q_paths = [D.crop_path(r, 256) for _, r in q.iterrows()]
+
+    def _embed_chunks(imgs):
+        out = []
+        for i in range(0, len(imgs), 32):
+            out.append(embedder.embed_images(imgs[i : i + 32]))
+        return np.concatenate(out, axis=0)
 
     q_imgs = []
-    for _, r in q.iterrows():
-        with Image.open(D.crop_path(r, 256 if model == "M1" else 512)) as im:
+    for p in q_paths:
+        with Image.open(p) as im:
             q_imgs.append(im.convert("RGB").copy())
     rows = []
     for t in transforms:
         for sev in severities:
             deg = [apply_degrade(im, t, sev, seed=1000 + sev) for im in q_imgs]
-            e = embedder.embed_images(deg)
+            e = _embed_chunks(deg)
             preds = H.score_queries(
                 e,
                 q[["row_id", "image_id", "identity", "is_unknown", "viewpoint"]],
@@ -434,7 +462,8 @@ def main() -> None:
                 float(cand_map[key]["tau"]),
             )
     if args.do_robustness:
-        for ds in args.datasets:
+        # frozen final robustness subset on the clean headline dataset only (D2); D1 val grid is the primary D1 robustness evidence
+        for ds in ["D2"]:
             key = f"{args.deploy_model}_{ds}"
             if key in cand_map:
                 final_robustness(args.deploy_model, cand_map[key], ds, cfg, args.seed)

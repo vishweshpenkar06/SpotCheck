@@ -1,0 +1,44 @@
+{
+  "gate": "6",
+  "passed": true,
+  "commit": "d74a700",
+  "timestamp": "2027-01-01T10:55:35Z",
+  "criteria": [
+    {
+      "id": "G6.1",
+      "desc": "API tests exist",
+      "status": "PASS",
+      "evidence": "tests/test_api.py (1 matches)"
+    },
+    {
+      "id": "G6.2",
+      "desc": "live screen template",
+      "status": "PASS",
+      "evidence": "app/templates/live.html (1 matches)"
+    },
+    {
+      "id": "G6.3",
+      "desc": "latency json",
+      "status": "PASS",
+      "evidence": "results/metrics/latency.json (1 matches)"
+    },
+    {
+      "id": "G6.4",
+      "desc": "g6 evidence images",
+      "status": "PASS",
+      "evidence": "results/demo/g6/*.png (5 matches)"
+    },
+    {
+      "id": "G6.5",
+      "desc": "fresh clone doc",
+      "status": "PASS",
+      "evidence": "docs/FRESH_CLONE.md (1 matches)"
+    },
+    {
+      "id": "G6.tests",
+      "desc": "test suite passes",
+      "status": "PASS",
+      "evidence": "................................................................         [100%]"
+    }
+  ]
+}

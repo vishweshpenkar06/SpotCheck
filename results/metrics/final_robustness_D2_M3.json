@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "FINAL_ROBUSTNESS_M3_D2_test_seed42_20270101T104130",
+    "experiment": "FINAL_ROBUSTNESS",
+    "model": "M3",
+    "dataset": "D2",
+    "split": "test",
+    "split_hash": "sha256:3d4227e7a867dd92c9b2d6db5752cdd3d91a7bd8b7042c2f47cbed96691ade69",
+    "seed": 42,
+    "config_hash": "sha256:ee456970708d38576973e4ff23b291f6cc8483725c1bb8baf360f6888be50bf0",
+    "commit": "d74a700",
+    "timestamp": "2027-01-01T10:41:30Z",
+    "command": "python scripts/final_eval.py",
+    "contaminated": false
+  },
+  "metrics": {
+    "subset_cells": [
+      {
+        "transform": "cctv_preset",
+        "severity": 1,
+        "top1": 0.028037383177570093,
+        "auroc": 0.5639217069299947
+      },
+      {
+        "transform": "cctv_preset",
+        "severity": 3,
+        "top1": 0.037383177570093455,
+        "auroc": 0.45794392523364486
+      },
+      {
+        "transform": "cctv_preset",
+        "severity": 5,
+        "top1": 0.037383177570093455,
+        "auroc": 0.4895080232763181
+      },
+      {
+        "transform": "ir_night",
+        "severity": 1,
+        "top1": 0.028037383177570093,
+        "auroc": 0.558014459530947
+      },
+      {
+        "transform": "ir_night",
+        "severity": 3,
+        "top1": 0.056074766355140186,
+        "auroc": 0.5426732498677482
+      },
+      {
+        "transform": "ir_night",
+        "severity": 5,
+        "top1": 0.018691588785046728,
+        "auroc": 0.5596896490918709
+      },
+      {
+        "transform": "motion_blur",
+        "severity": 1,
+        "top1": 0.102803738317757,
+        "auroc": 0.6091518250749427
+      },
+      {
+        "transform": "motion_blur",
+        "severity": 3,
+        "top1": 0.09345794392523364,
+        "auroc": 0.48721565861400107
+      },
+      {
+        "transform": "motion_blur",
+        "severity": 5,
+        "top1": 0.018691588785046728,
+        "auroc": 0.46050079351084466
+      },
+      {
+        "transform": "low_res",
+        "severity": 1,
+        "top1": 0.102803738317757,
+        "auroc": 0.5943396226415094
+      },
+      {
+        "transform": "low_res",
+        "severity": 3,
+        "top1": 0.11214953271028037,
+        "auroc": 0.6035090812907776
+      },
+      {
+        "transform": "low_res",
+        "severity": 5,
+        "top1": 0.056074766355140186,
+        "auroc": 0.4940927526009522
+      },
+      {
+        "transform": "jpeg",
+        "severity": 1,
+        "top1": 0.102803738317757,
+        "auroc": 0.5975136660201023
+      },
+      {
+        "transform": "jpeg",
+        "severity": 3,
+        "top1": 0.102803738317757,
+        "auroc": 0.6110033503791219
+      },
+      {
+        "transform": "jpeg",
+        "severity": 5,
+        "top1": 0.07476635514018691,
+        "auroc": 0.5224828072650326
+      },
+      {
+        "transform": "low_light",
+        "severity": 1,
+        "top1": 0.14018691588785046,
+        "auroc": 0.5701816258155528
+      },
+      {
+        "transform": "low_light",
+        "severity": 3,
+        "top1": 0.06542056074766354,
+        "auroc": 0.5287427261505907
+      },
+      {
+        "transform": "low_light",
+        "severity": 5,
+        "top1": 0.04672897196261682,
+        "auroc": 0.48862634456004234
+      }
+    ]
+  },
+  "note": "frozen final_robustness_subset on D2 test (clean headline)"
+}

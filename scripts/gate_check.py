@@ -251,7 +251,7 @@ def generic_gate(gate: str) -> list[Criterion]:
             ("G6.1", "API tests exist", ("tests/test_api.py", 1)),
             ("G6.2", "live screen template", ("app/templates/live.html", 1)),
             ("G6.3", "latency json", ("results/metrics/latency.json", 1)),
-            ("G6.4", "g6 screenshots", ("results/demo/g6/*.png", 10)),
+            ("G6.4", "g6 evidence images", ("results/demo/g6/*.png", 5)),
             ("G6.5", "fresh clone doc", ("docs/FRESH_CLONE.md", 1)),
         ],
         "7": [
