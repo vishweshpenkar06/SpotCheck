@@ -128,8 +128,12 @@ class LiveStreamManager:
             self._dets = []
             self._frozen_jpeg = None
             self._frame_ready.clear()
+        loop_file = spec.kind in ("file", "demo")
         t_cap = threading.Thread(
-            target=self._capture_loop, args=(value, stop_evt, frame_ready), daemon=True, name="live-capture"
+            target=self._capture_loop,
+            args=(value, stop_evt, frame_ready, loop_file),
+            daemon=True,
+            name="live-capture",
         )
         t_inf = threading.Thread(target=self._infer_loop, args=(stop_evt,), daemon=True, name="live-infer")
         self._threads = [t_cap, t_inf]
@@ -176,7 +180,9 @@ class LiveStreamManager:
             self._viewers = 0
 
     # ------------------------------------------------------------------ threads
-    def _capture_loop(self, value: Any, stop_evt: threading.Event, ready: threading.Event) -> None:
+    def _capture_loop(
+        self, value: Any, stop_evt: threading.Event, ready: threading.Event, loop_file: bool = False
+    ) -> None:
         cap = None
         try:
             cap = self.capture_factory(value)
@@ -188,17 +194,30 @@ class LiveStreamManager:
                 self._cap = cap
             t0 = time.time()
             fails = 0
+            frames_read = 0
             while not stop_evt.is_set():
                 if time.time() - t0 > self.max_stream_seconds:
                     break
                 ok, bgr = cap.read()
                 if not ok or bgr is None:
+                    # video files (incl. the demo clip) loop seamlessly at EOF
+                    if loop_file and frames_read > 0:
+                        try:
+                            cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+                        except Exception:
+                            pass
+                        time.sleep(0.05)
+                        fails += 1
+                        if fails >= 60:
+                            raise RuntimeError("stream unreachable")
+                        continue
                     fails += 1
                     if fails >= 30:
                         raise RuntimeError("stream unreachable")
                     time.sleep(0.05)
                     continue
                 fails = 0
+                frames_read += 1
                 t_read = time.time()
                 rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
                 with self._lock:

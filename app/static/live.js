@@ -2,7 +2,21 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const TOKEN = document.querySelector('meta[name="live-token"]').content;
-  const state = { live: false, frozen: false, source: null, lastAction: null, version: null, recording: false, busy: false };
+  const state = { live: false, frozen: false, source: null, lastAction: null, version: null, recording: false, busy: false, demo: false, autoTimer: null, hasDet: false };
+
+  function clearAuto() {
+    if (state.autoTimer) { clearTimeout(state.autoTimer); state.autoTimer = null; }
+  }
+  function scheduleAuto(ms) {
+    clearAuto();
+    state.autoTimer = setTimeout(autoStep, ms);
+  }
+  function autoStep() {
+    if (!state.demo) return;
+    if (state.frozen) { resume(); return; }
+    if (state.live && !state.busy && !state.frozen && state.hasDet) { freeze(); return; }
+    scheduleAuto(700);
+  }
 
   function headers(extra) {
     return Object.assign({ "X-Live-Token": TOKEN }, extra || {});
@@ -68,11 +82,18 @@
 
   // ---------------- sources
   async function startSource(kind, value) {
+    clearAuto();
     state.lastAction = { kind, value };
+    state.demo = (kind === "demo");
+    state.hasDet = false;
     state.frozen = false;
     state.busy = true;
     setButtons();
-    showCard("Connecting…", "Opening " + (kind === "webcam" ? "webcam" : kind === "demo" ? "demo clip" : kind === "file" ? "video file" : "stream") + " (timeout 8 s)", { spinner: true });
+    showCard(
+      kind === "demo" ? "Starting demo…" : "Connecting…",
+      kind === "demo" ? "Loading models and demo clip (first load can take ~10 s)…" : "Opening " + (kind === "webcam" ? "webcam" : kind === "file" ? "video file" : "stream") + " (timeout 8 s)",
+      { spinner: true }
+    );
     setPill("pill-state", "Connecting", "");
     try {
       const body = { kind };
@@ -89,6 +110,7 @@
       $("review-idle").hidden = false;
       $("review-result").hidden = true;
       $("review-loading").hidden = true;
+      if (state.demo) scheduleAuto(3500);
     } catch (e) {
       state.live = false;
       state.busy = false;
@@ -204,6 +226,7 @@
       renderResult(data);
       setPill("pill-state", "Frozen", "unknown");
       setButtons();
+      if (state.demo) scheduleAuto(5500);
     } catch (e) {
       state.busy = false;
       $("review-loading").hidden = true;
@@ -217,10 +240,12 @@
     if (!state.frozen) return;
     try { await api("/live/resume", { method: "POST" }); } catch (e) { /* ignore */ }
     state.frozen = false;
+    state.hasDet = false;
     $("frozen").hidden = true;
     attachStream();
     setPill("pill-state", "Live", "live");
     setButtons();
+    if (state.demo) scheduleAuto(3000);
   }
 
   async function snapshot() {
@@ -245,6 +270,8 @@
   }
 
   async function stop() {
+    clearAuto();
+    state.demo = false;
     try { await api("/live/stop", { method: "POST" }); } catch (e) { /* ignore */ }
     state.live = false;
     state.frozen = false;
@@ -267,7 +294,7 @@
       $("foot-stream").textContent = "stream: " + streamTxt;
       if (s.state === "live" && !state.frozen) {
         $("tele-fps").textContent = (s.fps || 0).toFixed(1) + " FPS";
-        if (s.n_detections > 0) setPill("pill-dets", "Live · " + s.n_detections + " leopard" + (s.n_detections > 1 ? "s" : ""), "live");
+        if (s.n_detections > 0) { state.hasDet = true; setPill("pill-dets", "Live · " + s.n_detections + " leopard" + (s.n_detections > 1 ? "s" : ""), "live"); }
         else setPill("pill-dets", "Live · No leopard detected", "");
       }
       if (s.state === "error" && state.live) {
@@ -312,6 +339,20 @@
     poll();
     setInterval(poll, 1000);
     setButtons();
+    // auto-adopt a running stream, otherwise auto-play the demo clip ("thinking and all")
+    fetch("/live/status").then((r) => r.json()).then((s) => {
+      if (s.state === "live" && s.source_id) {
+        state.live = true;
+        state.source = { source_id: s.source_id };
+        state.demo = s.source_name === "Demo clip";
+        attachStream();
+        setPill("pill-state", "Live", "live");
+        setButtons();
+        if (state.demo) scheduleAuto(2500);
+      } else if (s.state === "idle" && !state.live) {
+        startSource("demo");
+      }
+    }).catch(() => { startSource("demo"); });
   }
   document.addEventListener("DOMContentLoaded", init);
 })();
