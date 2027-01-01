@@ -28,7 +28,9 @@
     toast._t = setTimeout(() => { t.textContent = ""; }, 4000);
   }
   async function api(path, opts) {
-    const res = await fetch(path, Object.assign({ headers: headers(opts && opts.headers) }, opts || {}));
+    opts = opts || {};
+    const merged = Object.assign({}, opts, { headers: headers(opts.headers) });
+    const res = await fetch(path, merged);
     let data = null;
     try { data = await res.json(); } catch (e) { data = null; }
     if (!res.ok) {
@@ -226,7 +228,11 @@
       renderResult(data);
       setPill("pill-state", "Frozen", "unknown");
       setButtons();
-      if (state.demo) scheduleAuto(5500);
+      if (state.demo) {
+        const primary = (data.results || [])[0];
+        if (primary && primary.status === "NO_LEOPARD") scheduleAuto(1500);
+        else scheduleAuto(6500);
+      }
     } catch (e) {
       state.busy = false;
       $("review-loading").hidden = true;
