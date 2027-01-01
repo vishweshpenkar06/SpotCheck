@@ -217,6 +217,14 @@ def create_app(
             elif kind == "stream":
                 validate_stream_url(str(body.get("value", "")))
                 spec = SourceSpec("stream", body.get("value", ""), name="Stream")
+            elif kind == "demo":
+                clip = ROOT / "results/demo/synthetic_clip.mp4"
+                if not clip.exists():
+                    return _error(
+                        "demo_clip_missing", 404, "run scripts/live_demo.py or scripts/live_spike.py first"
+                    )
+                uid = m.uploads.register_existing(clip)
+                spec = SourceSpec("file", uid, name="Demo clip")
             else:
                 return _error("invalid_source", 400)
             sid = m.start(spec, wait_s=float(body.get("wait_s", 8.0)))

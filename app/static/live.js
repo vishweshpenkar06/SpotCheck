@@ -72,7 +72,7 @@
     state.frozen = false;
     state.busy = true;
     setButtons();
-    showCard("Connecting…", "Opening " + (kind === "webcam" ? "webcam" : kind === "file" ? "video file" : "stream") + " (timeout 8 s)", { spinner: true });
+    showCard("Connecting…", "Opening " + (kind === "webcam" ? "webcam" : kind === "demo" ? "demo clip" : kind === "file" ? "video file" : "stream") + " (timeout 8 s)", { spinner: true });
     setPill("pill-state", "Connecting", "");
     try {
       const body = { kind };
@@ -282,6 +282,7 @@
 
   // ---------------- init
   function init() {
+    $("btn-demo").addEventListener("click", () => startSource("demo"));
     $("btn-webcam").addEventListener("click", () => startSource("webcam"));
     $("btn-stream").addEventListener("click", () => {
       const v = $("stream-url").value.trim();

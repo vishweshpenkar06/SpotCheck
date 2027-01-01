@@ -1,6 +1,6 @@
 SpotCheck verify_numbers report
 status: PASS
-info: {'metrics_json_count': 34, 'tracked_files': 199}
+info: {'metrics_json_count': 34, 'tracked_files': 347}
 
 PASS doc exists: README.md
 PASS doc exists: DATA_LICENSES.md

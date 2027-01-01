@@ -136,3 +136,17 @@ def test_upload_validation(tmp_path):
     r = client.post("/live/source", json={"kind": "file", "value": fid, "wait_s": 2}, headers=hdr)
     assert r.status_code == 200
     client.post("/live/stop", headers=hdr)
+
+
+def test_demo_clip_source(tmp_path):
+    from pathlib import Path
+
+    clip = Path(__file__).resolve().parents[1] / "results/demo/synthetic_clip.mp4"
+    if not clip.exists():
+        pytest.skip("synthetic clip not generated locally")
+    client, hdr, mgr, captures = _setup(tmp_path)
+    r = client.post("/live/source", json={"kind": "demo", "wait_s": 2}, headers=hdr)
+    assert r.status_code == 200, r.text
+    st = client.get("/live/status").json()
+    assert st["state"] == "live"
+    client.post("/live/stop", headers=hdr)
