@@ -70,6 +70,21 @@ D2 validation numbers are **full camera-trap frames** (no ground-truth boxes exi
 M1 = 0.068, M2 = 0.055 on 191 detected D2 val queries — cropping a tiny animal in a wide camera-trap frame hurt D2 accuracy
 (reported honestly; D1 detector crops ≈ GT crops: M1 0.445 vs 0.423, M3 0.445 vs 0.476).
 
+### Trained on the Hugging Face dataset LeopardID102 (E13 — model **M3D2**, clean)
+Hugging Face search (`docs/HF_DATASETS.md`): the only clean leopard identity dataset on the Hub is **`WildCAT-Datasets/LeopardID102`**
+(717 labelled + 148 `No_ID`; zip sha256 matches our local D2 byte-for-byte); **LeopardID2022** is on HF as a byte-identical mirror of our D1
+(archive sha256 `f2a9178c…`; plus a 4.4 GiB CPU subset, 3,845 photos / 431 identities) and was already used to train M3.
+`WildlifeReID-10k` on HF contains only a stub README (no data).
+**M3D2** = MegaDescriptor-T-224 + ArcFace fine-tuned on **LeopardID102 train split only** (50 identities, 265 rows), 16 epochs
+(early stop, best epoch 9), checkpoint selected on D2 validation (`val_known` + `u_val`), D2 test touched once via ledgered
+`scripts/final_eval_d2trained.py` (`results/metrics/final_M3D2_D2_test.json`):
+- **D2 val**: closed top-1 **0.205** / top-5 0.356 / balanced 0.208; open AUROC **0.581** (M1 frozen: 0.164 / 0.574; M3-D1: 0.178 / 0.585).
+- **D2 test (clean, 107 known queries)**: closed top-1 **0.150**, top-5 **0.318**, balanced 0.127, open AUROC **0.596**, ECE 0.122 → 0.099,
+  AURC 0.866; at τ=0.774 coverage 3.8% / precision 12.5% (`target_met: false`).
+- Compared with D1-trained M3 on D2 test (top-1 0.093 / AUROC 0.587) and frozen M1 (0.103 / 0.596), M2 (0.159 / 0.518): M3D2 improves
+  D2 top-1 and AUROC over the D1-trained M3; differences are within small-sample noise (107 known test queries). Metrics artifact:
+  `results/metrics/m3d2_seed42_best.json`, `M3_M3D2_D2_val.json`, `final_M3D2_D2_test.json`.
+
 ### Final test evaluation (frozen configs, one sanctioned read — `results/metrics/final_*_test.json`)
 | Dataset | Model | Closed top-1 | Top-5 | Open AUROC | ECE before → after | AURC | Coverage / precision at τ |
 |---|---|---|---|---|---|---|---|
@@ -79,6 +94,7 @@ M1 = 0.068, M2 = 0.055 on 191 detected D2 val queries — cropping a tiny animal
 | **D2 (clean)** | M1 | 0.103 | 0.327 | 0.596 | 0.076 → 0.055 | 0.917 | 5.2% / 0.182 |
 | **D2 (clean)** | M2 | 0.159 | 0.308 | 0.518 | 0.136 → 0.126 | 0.880 | 13.6% / 0.138 |
 | **D2 (clean)** | M3 | 0.093 | 0.308 | 0.587 | 0.066 → 0.050 | 0.914 | 4.2% / 0.222 |
+| **D2 (clean)** | **M3D2** (trained on HF LeopardID102 train) | **0.150** | 0.318 | 0.596 | 0.122 → 0.099 | 0.866 | 3.8% / 0.125 |
 
 **Honest reading:** the clean D2 benchmark is hard (tiny animals in wide camera-trap frames, only 107 test known queries); no model
 reached the 0.90 accepted-precision abstention target on D2 validation (recorded `target_met: false`, fallback rule in `DEVIATIONS.md` D-011).
@@ -132,7 +148,7 @@ snapshot/record under `outputs/` only (off by default). Evidence: `results/demo/
 ## Docs
 `docs/HOW_IT_WORKS.md` (plain-language + interview Q&A) · `docs/RESULTS.md` (auto-generated from result files) · `docs/MODEL_CARD.md` ·
 `docs/ETHICS_AND_LIMITS.md` · `docs/FAILURE_ANALYSIS.md` · `docs/DATA_SETUP.md` · `docs/HARDWARE.md` · `docs/DEVIATIONS.md` ·
-`docs/VERIFY_LOG.md` · `docs/EXPERIMENT_LOG.md` · `docs/PROTOCOL_FREEZE.md` · `docs/FRESH_CLONE.md` · `docs/LAUNCH_PACK.md` ·
+`docs/VERIFY_LOG.md` · `docs/EXPERIMENT_LOG.md` · `docs/PROTOCOL_FREEZE.md` · `docs/FRESH_CLONE.md` · `docs/HF_DATASETS.md` · `docs/LAUNCH_PACK.md` ·
 `docs/OWNER_MANUAL_CHECKS.md` · `docs/sprint_reports/` · `DATA_LICENSES.md` · `THIRD_PARTY_NOTICES.md`.
 
 ## License & citations

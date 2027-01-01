@@ -46,6 +46,14 @@ long-tail identities; few accepted errors on D2 test (2 accepted known-wrong of 
 Research prototype; assists expert review; not for enforcement. Weights/data non-commercial and not redistributed. See `docs/ETHICS_AND_LIMITS.md`,
 `DATA_LICENSES.md`, `THIRD_PARTY_NOTICES.md`. Code licensed AGPL-3.0-only.
 
+## Variant M3D2 — fine-tuned on HF LeopardID102 (E13)
+Same recipe as M3, trained on **LeopardID102 (Hugging Face `WildCAT-Datasets/LeopardID102`) train split only** — 50 identities, 265 rows;
+16 epochs (best epoch 9); checkpoint `checkpoints/m3d2_seed42.pt`. D2 validation: top-1 0.205, top-5 0.356, balanced 0.208, AUROC 0.581;
+calibration T_known 0.0504 / T_correct 0.3034, τ 0.774 (target 0.90 not met; val coverage 3.6%, precision 0.429). Clean D2 test (one ledgered read,
+107 known queries): **top-1 0.150, top-5 0.318, AUROC 0.596, ECE 0.122→0.099, AURC 0.866, coverage 3.8% / precision 0.125 at τ**.
+Not deployed in the default pipeline (deploy stays M3 detector-crop); reported as the clean-dataset-trained comparison. No D1 test evaluation was run
+for M3D2. Trained on HF data whose licence is CC BY-NC-SA 4.0 (non-commercial, not redistributed).
+
 ## Limits of this card
 Single training seed, reduced epochs (8 vs 30 configured), detector v0 only (YOLO26n not compared), SIFT fallback for re-ranking, subset robustness grids —
 see `docs/DEVIATIONS.md`. Numbers on clean D2 are from 107 known test queries: wide uncertainty.

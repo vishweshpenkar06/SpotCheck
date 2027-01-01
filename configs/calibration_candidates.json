@@ -1,6 +1,6 @@
 {
   "chosen_signal": "top1_sim",
-  "created": "2027-01-01T10:20:09Z",
+  "created": "2027-01-01T12:09:00Z",
   "candidates": {
     "M1_D1": {
       "model": "M1",
@@ -143,6 +143,26 @@
         "target_met": false
       },
       "disclaimer": "Research prototype. Assists expert review. Not for enforcement decisions."
+    },
+    "M3D2_D2": {
+      "model": "M3D2",
+      "dataset": "D2",
+      "signal": "top1_sim",
+      "method": "temperature",
+      "T_known": 0.05035112183934525,
+      "T_correct": 0.30340261474086627,
+      "isotonic_known": null,
+      "isotonic_correct": null,
+      "tau": 0.774234,
+      "target_precision": 0.9,
+      "threshold_rule": {
+        "tau": 0.774234,
+        "precision": 0.42857142857142855,
+        "coverage": 0.03608247422680412,
+        "n_accepted": 7,
+        "unknown_rejection": 0.9669421487603306,
+        "target_met": false
+      }
     }
   }
 }

@@ -40,6 +40,14 @@ make final-eval CONFIG=configs/eval.yaml   # frozen test eval once + ledger + fa
 ```
 (`--epochs 8` was a session budget choice; configs declare 30 epochs / 3 seeds — see `DEVIATIONS.md` D-012.)
 
+### E13 — train on Hugging Face LeopardID102 (clean) train split only
+```bash
+python scripts/train_d2.py --epochs 16 --patience 6 --seed 42          # → checkpoints/m3d2_seed42.pt, M3_M3D2_D2_val.json
+python scripts/calibrate.py --models M1 M2 M3 M3D2 --datasets D1 D2 --deploy-model M3 --no-write-deploy
+python scripts/final_eval_d2trained.py                                  # ledgered one-shot D2 test eval + RESULTS.md
+```
+HF data provenance and the HF search summary are in `docs/HF_DATASETS.md`.
+
 ## 5. Detector, viewpoint, E10, live evidence
 ```bash
 make detector              # YOLO11n on D1 train-partition boxes → checkpoints/detector_v0_best.{pt,onnx} (copy to detector_best.*)

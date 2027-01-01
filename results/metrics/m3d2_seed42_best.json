@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "E13_M3D2_D2_val_seed42_20270101T120751",
+    "experiment": "E13",
+    "model": "M3D2",
+    "dataset": "D2",
+    "split": "val",
+    "split_hash": "sha256:3d4227e7a867dd92c9b2d6db5752cdd3d91a7bd8b7042c2f47cbed96691ade69",
+    "seed": 42,
+    "config_hash": "sha256:7cfe1a2ad9745d452386ea0cc647267540ee09f0c31f5f242e579987c663eefa",
+    "commit": "fa71545",
+    "timestamp": "2027-01-01T12:07:51Z",
+    "command": "scripts/train_d2.py --epochs 16 --patience 6 --seed 42",
+    "contaminated": false,
+    "label": "clean (trained on LeopardID102 HF train split only)",
+    "dataset_source": "HuggingFace WildCAT-Datasets/LeopardID102",
+    "epochs_run": 15,
+    "epochs_configured": 16,
+    "best_epoch": 9
+  },
+  "metrics": {
+    "checkpoint": "checkpoints/m3d2_seed42.pt",
+    "checkpoint_sha256": "6879f92dbdbb207b4337328d526ae06a0f7228f26574cb0f0d29a2a303299fed",
+    "epoch": 9,
+    "epochs_run": 15,
+    "val_best": {
+      "top1": 0.2054794520547945,
+      "top5": 0.3561643835616438,
+      "balanced_top1": 0.20833333333333331,
+      "open_auroc_top1": 0.5810030567191214,
+      "n_val": 194,
+      "n_val_known": 73
+    },
+    "val_last": {
+      "top1": 0.1917808219178082,
+      "top5": 0.3835616438356164,
+      "balanced_top1": 0.17892156862745098,
+      "open_auroc_top1": 0.5774934903203894,
+      "n_val": 194,
+      "n_val_known": 73
+    },
+    "seconds_total": 360.0,
+    "n_train_rows": 265,
+    "n_train_ids": 50,
+    "dataset": "D2 LeopardID102 (HF WildCAT-Datasets/LeopardID102)",
+    "commit": "fa71545",
+    "seed": 42
+  }
+}

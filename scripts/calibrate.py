@@ -141,6 +141,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--deploy-model", default=None)
     ap.add_argument("--deploy-dataset", default="D2")
+    ap.add_argument("--no-write-deploy", action="store_true")
     args = ap.parse_args()
     cfg = load_yaml(ROOT / args.config)
     target_prec = float(cfg.get("threshold_rule", {}).get("value", 0.90))
@@ -273,8 +274,18 @@ def main() -> None:
         command=" ".join(sys.argv),
     )
     write_result(MET / "E8_selective_val.json", {"meta": meta8, "tables": e8, "chosen_signal": chosen_signal})
-    (ROOT / "configs/calibration_candidates.json").write_text(
-        json.dumps({"chosen_signal": chosen_signal, "created": now_iso(), "candidates": candidates}, indent=2)
+    cand_path = ROOT / "configs/calibration_candidates.json"
+    existing_cands = {}
+    if cand_path.exists():
+        try:
+            existing_cands = json.loads(cand_path.read_text()).get("candidates", {})
+        except Exception:
+            existing_cands = {}
+    merged_cands = {**existing_cands, **candidates}
+    cand_path.write_text(
+        json.dumps(
+            {"chosen_signal": chosen_signal, "created": now_iso(), "candidates": merged_cands}, indent=2
+        )
     )
 
     # deployed default calibration (chosen embedder on D2); fallback to first candidate
@@ -284,7 +295,8 @@ def main() -> None:
         key = sorted(candidates)[0]
     deployed = dict(candidates[key])
     deployed["disclaimer"] = "Research prototype. Assists expert review. Not for enforcement decisions."
-    (ROOT / "configs/calibration.json").write_text(json.dumps(deployed, indent=2))
+    if not args.no_write_deploy:
+        (ROOT / "configs/calibration.json").write_text(json.dumps(deployed, indent=2))
     print("chosen_signal:", chosen_signal, "mean AUROC:", mean_auroc)
     for k, v in candidates.items():
         print(

@@ -1,6 +1,6 @@
 SpotCheck verify_numbers report
 status: PASS
-info: {'metrics_json_count': 34, 'tracked_files': 347}
+info: {'metrics_json_count': 37, 'tracked_files': 351}
 
 PASS doc exists: README.md
 PASS doc exists: DATA_LICENSES.md
@@ -22,7 +22,7 @@ PASS doc exists: docs/OWNER_MANUAL_CHECKS.md
 PASS docs/RESULTS.md matches freshly generated report (numbers trace to results/)
 PASS all results/ paths referenced in docs exist (0 missing)
 PASS no TODO/TBD/placeholder markers in key docs ([])
-PASS final test results exist (7 files)
+PASS final test results exist (8 files)
 PASS test-access ledger exists
 PASS failure analysis JSON exists
 PASS E6 JSON exists

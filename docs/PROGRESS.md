@@ -28,3 +28,8 @@ Record demo video, make repo public, post, outreach for feedback, read HOW_IT_WO
 ## Docker image build (2027-01-01)
 - `docker build -f docker/Dockerfile -t spotcheck-api:test .` succeeded: `spotcheck-api:test` 3.59 GB (CPU PyTorch); container import smoke `import spotcheck, spotcheck.api` OK.
 - Compose file mounts data/interim, data/splits, checkpoints, configs/calibration.json read-only at runtime; nothing data/weights baked into the image.
+
+## HF dataset search + M3D2 training (2027-01-01, owner request)
+- Search results: `docs/HF_DATASETS.md` — `WildCAT-Datasets/LeopardID102` (clean; zip sha256 = local D2), HF mirror of LeopardID2022 under `test-authoring/leopard-spot-reid-cpu-student-from-matcher` (full archive sha256 = local D1; CPU subset 3,845 photos / 431 ids; metadata fetched to `data/raw/hf/leopard_cpu_subset/`), `WildlifeReID-10k` HF repo empty.
+- Trained **M3D2** on LeopardID102 train split only (50 ids, 265 rows, 16 epochs, best epoch 9): val top1 0.205 / AUROC 0.581; final D2 test (ledgered once): **top1 0.150 / top5 0.318 / AUROC 0.596 / ECE 0.122→0.099 / AURC 0.866**; τ 0.774 target_met false (cov 3.8%, prec 0.125). Beats D1-trained M3 on clean D2 test top1 (0.093) and AUROC (0.587). Deploy pipeline unchanged (M3).
+- Files: `scripts/train_d2.py`, `scripts/final_eval_d2trained.py`, `checkpoints/m3d2_seed42.pt`, `results/metrics/{m3d2_seed42_best,M3_M3D2_D2_val,final_M3D2_D2_test}.json`, E6/E7/E8 updated with M3D2_D2, `docs/RESULTS.md` regenerated.

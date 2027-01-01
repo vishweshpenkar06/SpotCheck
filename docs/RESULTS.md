@@ -301,9 +301,8 @@ Every number below is copied from a JSON file under `results/metrics/`. `NOT RUN
         "auroc": 0.5823615985508888,
         "fpr_at_95tpr": 0.958904109589041
       }
-    }
-  },
-  "mean_auroc": 
+    },
+    "M3D2_D1": null,
 ```
 ### `E7_calibration_val.json`
 ```json
@@ -547,15 +546,15 @@ Every number below is copied from a JSON file under `results/metrics/`. `NOT RUN
 
 ## Final test evaluation (`make final-eval`, frozen configs, ledgered)
 
-| Dataset | Model | Closed top1 | Open AUROC | ECE (calibrated) | AURC | File |
-|---|---|---|---|---|---|---|
-| D1 | M1 | 0.434 | 0.645 | NOT RUN | 0.864 | `final_M1_D1_test.json` |
-| D2 | M1 | 0.103 | 0.596 | NOT RUN | 0.917 | `final_M1_D2_test.json` |
-| D1 | M2 | 0.446 | 0.751 | NOT RUN | 0.830 | `final_M2_D1_test.json` |
-| D2 | M2 | 0.159 | 0.518 | NOT RUN | 0.880 | `final_M2_D2_test.json` |
-| D1 | M3 | 0.446 | 0.614 | NOT RUN | 0.863 | `final_M3_D1_test.json` |
-| D2 | M3 | 0.093 | 0.587 | NOT RUN | 0.914 | `final_M3_D2_test.json` |
-| D2 | M3 | NOT RUN | NOT RUN | NOT RUN | NOT RUN | `final_robustness_D2_M3.json` |
+| Dataset | Model | Closed top1 | Open AUROC | ECE (calibrated) | AURC | n known | File |
+|---|---|---|---|---|---|---|---|
+| D1 | M1 | 0.434 | 0.645 | 0.145 | 0.864 | 258 | `final_M1_D1_test.json` |
+| D2 | M1 | 0.103 | 0.596 | 0.055 | 0.917 | 107 | `final_M1_D2_test.json` |
+| D1 | M2 | 0.446 | 0.751 | 0.201 | 0.830 | 258 | `final_M2_D1_test.json` |
+| D2 | M2 | 0.159 | 0.518 | 0.126 | 0.880 | 107 | `final_M2_D2_test.json` |
+| D2 | M3D2 | 0.150 | 0.596 | 0.099 | 0.866 | 107 | `final_M3D2_D2_test.json` |
+| D1 | M3 | 0.446 | 0.614 | 0.135 | 0.863 | 258 | `final_M3_D1_test.json` |
+| D2 | M3 | 0.093 | 0.587 | 0.050 | 0.914 | 107 | `final_M3_D2_test.json` |
 
 ## E9 — Re-ranking (validation)
 ```json

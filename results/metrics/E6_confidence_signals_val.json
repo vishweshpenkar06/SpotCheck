@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "meta": {
-    "run_id": "E6_ALL_D1+D2_val_seed42_20270101T102006",
+    "run_id": "E6_ALL_D1+D2_val_seed42_20270101T120855",
     "experiment": "E6",
     "model": "ALL",
     "dataset": "D1+D2",
     "split": "val",
     "split_hash": "sha256:73b326e9fe8e37c8b6590415eca47498806a597354df8b35a8b368e47d7358b1",
     "seed": 42,
-    "config_hash": "sha256:b2fdcafd8164990d7bd341d350796d5b4a1c2822d24e057c45d3ed213255877b",
-    "commit": "2231329",
-    "timestamp": "2027-01-01T10:20:06Z",
-    "command": "scripts/calibrate.py --models M1 M2 M3 --datasets D1 D2 --deploy-model M3"
+    "config_hash": "sha256:ee456970708d38576973e4ff23b291f6cc8483725c1bb8baf360f6888be50bf0",
+    "commit": "fa71545",
+    "timestamp": "2027-01-01T12:08:55Z",
+    "command": "scripts/calibrate.py --models M1 M2 M3 M3D2 --datasets D1 D2 --deploy-model M3 --no-write-deploy"
   },
   "tables": {
     "per_model_dataset": {
@@ -134,12 +134,33 @@
           "auroc": 0.5823615985508888,
           "fpr_at_95tpr": 0.958904109589041
         }
+      },
+      "M3D2_D1": null,
+      "M3D2_D2": {
+        "top1_sim": {
+          "n_known": 73,
+          "n_unknown": 121,
+          "auroc": 0.5810030567191214,
+          "fpr_at_95tpr": 0.9315068493150684
+        },
+        "margin": {
+          "n_known": 73,
+          "n_unknown": 121,
+          "auroc": 0.5753424657534246,
+          "fpr_at_95tpr": 0.9178082191780822
+        },
+        "softmax_1": {
+          "n_known": 73,
+          "n_unknown": 121,
+          "auroc": 0.5635684365447753,
+          "fpr_at_95tpr": 0.9726027397260274
+        }
       }
     },
     "mean_auroc": {
-      "top1_sim": 0.6579540681299768,
-      "margin": 0.5569219930646262,
-      "softmax_1": 0.562130509999612
+      "top1_sim": 0.6469610664998546,
+      "margin": 0.5595534891630259,
+      "softmax_1": 0.5623359280774924
     },
     "chosen_signal": "top1_sim"
   }

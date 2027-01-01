@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "FINAL_M3D2_D2_test_seed42_20270101T120938",
+    "experiment": "FINAL",
+    "model": "M3D2",
+    "dataset": "D2",
+    "split": "test",
+    "split_hash": "sha256:3d4227e7a867dd92c9b2d6db5752cdd3d91a7bd8b7042c2f47cbed96691ade69",
+    "seed": 42,
+    "config_hash": "sha256:ee456970708d38576973e4ff23b291f6cc8483725c1bb8baf360f6888be50bf0",
+    "commit": "fa71545",
+    "timestamp": "2027-01-01T12:09:38Z",
+    "command": "python scripts/final_eval_d2trained.py",
+    "contaminated": false,
+    "signal": "top1_sim",
+    "method": "temperature",
+    "tau": 0.774234,
+    "label": "clean (trained on HF LeopardID102 train split only, 50 ids / 265 rows)"
+  },
+  "metrics": {
+    "closed": {
+      "n_queries": 107,
+      "n_identities": 44,
+      "top1": 0.14953271028037382,
+      "top5": 0.3177570093457944,
+      "balanced_top1": 0.12670454545454546,
+      "worst_decile_recall": 0.0
+    },
+    "open": {
+      "top1_sim": {
+        "n_known": 107,
+        "n_unknown": 106,
+        "auroc": 0.5961911479456886,
+        "fpr_at_95tpr": 0.8317757009345794
+      },
+      "margin": {
+        "n_known": 107,
+        "n_unknown": 106,
+        "auroc": 0.4877446658437665,
+        "fpr_at_95tpr": 0.9345794392523364
+      },
+      "softmax_1": {
+        "n_known": 107,
+        "n_unknown": 106,
+        "auroc": 0.5745900193969318,
+        "fpr_at_95tpr": 0.8598130841121495
+      }
+    },
+    "calibration": {
+      "p_correct_ece15_before": 0.1219446654062597,
+      "p_correct_ece15_after": 0.099041853965123,
+      "p_correct_adaptive_ece": 0.13386852098121924,
+      "p_known_ece15": 0.23657418605166777,
+      "brier_p_correct": 0.13413166601945942,
+      "nll_p_correct": 0.4650012874666311
+    },
+    "selective": {
+      "n_queries": 213,
+      "aurc": 0.8664019021522602,
+      "acc_at_cov_50": 0.11214953271028037,
+      "acc_at_cov_70": 0.09333333333333334,
+      "acc_at_cov_90": 0.08333333333333333,
+      "tau_0.7742": {
+        "tau": 0.774234,
+        "coverage": 0.03755868544600939,
+        "accepted_precision": 0.125,
+        "n_accepted": 8
+      }
+    },
+    "threshold_at_tau": {
+      "tau": 0.774234,
+      "coverage": 0.03755868544600939,
+      "accepted_precision": 0.125,
+      "n_accepted": 8
+    }
+  }
+}

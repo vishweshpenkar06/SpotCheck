@@ -89,6 +89,17 @@ Training budget notes: 8 epochs, seed 42 only, batch 24 with grad-accum 2, ~25�
 30 epochs / 3 seeds — see D-012. The ablation showed **degrade_aug did not beat no_aug on clean validation** (D1 −1.9 pts top-1, D2 equal);
 its intended benefit is under degradation and was not measured for M3 within budget. An honest negative result.
 
+**M3D2 — trained on the Hugging Face dataset LeopardID102 (E13).** HF search (`docs/HF_DATASETS.md`) found one clean leopard identity
+dataset on the Hub (`WildCAT-Datasets/LeopardID102`, zip sha256 identical to our D2), a byte-identical HF mirror of LeopardID2022 (our D1;
+already used to train M3) plus a 4.4 GiB CPU subset (3,845 photos / 431 ids), and an empty WildlifeReID-10k repo. So we fine-tuned the same
+MegaDescriptor-T + ArcFace recipe on **LeopardID102 train split only** (50 identities, 265 rows; 16 epochs, early stop at 15, best epoch 9,
+~23 s/epoch): **D2 val closed top-1 0.205 / top-5 0.356 / balanced 0.208, open AUROC 0.581** (vs M1 frozen 0.164/0.574, M2 0.137/0.627,
+M3-D1 0.178/0.585). Calibration on D2 val: T_known 0.0504, T_correct 0.3034, τ 0.774 (target precision 0.90 still infeasible →
+coverage 3.6%, precision 0.429 on val). One ledgered test read (`scripts/final_eval_d2trained.py`): **D2 test top-1 0.150**, top-5 0.318,
+balanced 0.127, AUROC 0.596, ECE 0.122 → 0.099, AURC 0.866; at τ coverage 3.8%, precision 0.125. Honest reading: training on the clean HF
+dataset improves D2 top-1 over D1-trained M3 (0.093 → 0.150) and AUROC (0.587 → 0.596); M2 still has the highest D2 top-1 (0.159) but a much
+lower AUROC (0.518). With 107 known test queries these gaps are within small-sample noise.
+
 ## 6. Open-set confidence, calibration, selective prediction (Sprint 4)
 - **Signals on validation** (E6): `top1_sim`, `margin` (top1−top2), `softmax` max. `top1_sim` had the highest mean AUROC across D1+D2 val
   (0.658 vs 0.557/0.562) → **chosen signal = top1_sim**.
@@ -176,3 +187,4 @@ predicted-policy also hurt (0.386/0.401) → shipped policy is **unrestricted ga
 - M3 degrade_aug benefit under degradation was not measured within budget; the clean-val ablation is negative. E3 grid is a severity subset (1/3/5)
   on D1 val only for M1/M2; M0/M3 full grids and D2 E3 grid are not run.
 - M4 SIFT local reranking hurts ID accuracy; LightGlue/LoFTR were not evaluated here. M0 reduced protocol results are not comparable to full-gallery results.
+- M3D2 trained on only 50 identities / 265 rows (LeopardID102 train split) → small-sample variance; val top-1 fluctuated 0.164–0.205 across epochs; deploy pipeline was left on M3 (not switched to M3D2).

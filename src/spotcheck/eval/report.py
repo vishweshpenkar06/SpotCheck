@@ -146,16 +146,22 @@ def build_report() -> str:
     if not finals:
         L.append(f"{NOT_RUN}")
     else:
-        L.append("| Dataset | Model | Closed top1 | Open AUROC | ECE (calibrated) | AURC | File |")
-        L.append("|---|---|---|---|---|---|---|")
+        L.append("| Dataset | Model | Closed top1 | Open AUROC | ECE (calibrated) | AURC | n known | File |")
+        L.append("|---|---|---|---|---|---|---|---|")
         for p in finals:
+            if p.name.startswith("final_robustness"):
+                continue
             try:
                 d = json.loads(p.read_text())
             except Exception:
                 continue
             m = d.get("metrics", {})
+            nq = m.get("closed", {}).get("n_queries")
+            ece_v = m.get("calibration", {}).get("p_correct_ece15_after")
+            if ece_v is None:
+                ece_v = m.get("calibration_known", {}).get("ece_15")
             L.append(
-                f"| {d.get('meta', {}).get('dataset')} | {d.get('meta', {}).get('model')} | {_fmt(m.get('closed', {}).get('top1'))} | {_fmt(m.get('open', {}).get(d.get('meta', {}).get('signal', 'top1_sim'), {}).get('auroc'))} | {_fmt(m.get('calibration_known', {}).get('ece_15'))} | {_fmt(m.get('selective', {}).get('aurc'))} | `{p.name}` |"
+                f"| {d.get('meta', {}).get('dataset')} | {d.get('meta', {}).get('model')} | {_fmt(m.get('closed', {}).get('top1'))} | {_fmt(m.get('open', {}).get(d.get('meta', {}).get('signal', 'top1_sim'), {}).get('auroc'))} | {_fmt(ece_v)} | {_fmt(m.get('selective', {}).get('aurc'))} | {_fmt(nq)} | `{p.name}` |"
             )
     L.append("")
 
