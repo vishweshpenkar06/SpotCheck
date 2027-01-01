@@ -1,0 +1,133 @@
+ME 
+
+Bro, I really want something so that people can get inspired from me and just do something like movie. I want some computer vision based project which will totally basically give me a best idea, bro. Just give me a best idea that less people forward the real problem solving shit. Just give me a best idea for computer vision project, and I'm pasting my specifications. Look at that and tell me the best.
+
+Operating System: Nobara Linux 44
+KDE Plasma Version: 6.7.5
+KDE Frameworks Version: 6.31.0
+Qt Version: 6.11.2
+Kernel Version: 7.2.11-200.nobara.fc44.x86_64 (64-bit)
+Graphics Platform: Wayland
+Processors: 20 × 12th Gen Intel® Core™ i7-12700H
+Memory: 16 GiB of RAM (15.2 GiB usable)
+Graphics Processor 1: Intel® Iris® Xe Graphics
+Graphics Processor 2: NVIDIA GeForce RTX 3050 Laptop GPU
+Manufacturer: ASUSTeK COMPUTER INC.
+Product Name: ASUS TUF Gaming F15 FX507ZC4_FX577ZC4
+System Version: 1.0
+
+CLAUDE
+
+The best idea I've found for you is a **"Shazam for leopards."** It's the leopard identification project, but built as a complete product with a demo people will remember. Point a phone camera, or feed in a night CCTV frame, and it replies: *"This is Leopard #14. 91% match. Last seen 3 days ago, 1.2 km from here."* If it has never seen the animal, it says so.
+
+It fits what you asked for. It's a real problem (wrong animal caged after an attack), few people work on it, and the story is easy to retell: a student in Mumbai builds an AI that recognizes individual leopards by their spots.
+
+## The demo that makes it feel like a movie
+1. A camera frame arrives (night infrared, blurry, partial view).
+2. A detector finds the leopard and crops it.
+3. The identifier returns the top 3 candidates with the matching spot regions lit up on both images.
+4. A Telegram bot sends an alert with the animal's ID card, or "UNKNOWN: new leopard, needs expert review".
+5. A short video of this whole chain is your hero asset, along with an open-source repo and a one-page write-up.
+
+The technical meat is the same as I described before: open-set identification with calibrated "I don't know", robustness to bad CCTV, and honest evaluation on proper splits.
+
+## Will it run on your laptop?
+Your ASUS TUF has an RTX 3050 Laptop GPU, which is usually the **4 GB** version. Run `nvidia-smi` to confirm. Here's how I'd split the work:
+
+| Job | Where |
+|---|---|
+| Detection (YOLO11n), inference, demo, Telegram bot | Your laptop, comfortably |
+| Fine-tuning a small ReID backbone (a Swin-Tiny-sized MegaDescriptor, mixed precision, batch about 16) | Your laptop, tight but doable |
+| Larger models, big hyperparameter sweeps | Free Colab or Kaggle GPU |
+| Keypoint matching (LightGlue) for the "highlighted spots" view | Your laptop |
+
+Nobara and Wayland won't get in the way: use the PyTorch CUDA build, and keep the data on a fast drive. 16 GB of RAM is fine if you keep data loaders at a modest number of workers.
+
+## How to make it inspiring, not just impressive
+- **Open source it** with a clear README, results table and demo video. Strangers starring a repo does more for your hiring odds than a sixth private project.
+- **Write the story:** one blog post on why wrong-leopard attribution matters and what your system can and can't do.
+- **Reach out to the experts.** Mumbaikars for SGNP, an initiative of the Centre for Wildlife Studies, already trains police stations around the park. Send them the demo and ask for feedback. Don't ask for data in the first message, and don't claim they endorse the project.
+- **Be honest about limits:** you'll be using public leopard datasets, not Mumbai animals, so call the demo a prototype. A modest, true claim holds up better than a big one that breaks under questions.
+
+## Timeline
+- Weeks 1-2: baselines and correct splits.
+- Weeks 3-4: degraded-CCTV robustness and open-set "unknown" handling.
+- Weeks 5-6: the full pipeline, the Telegram bot and the spot-overlay view.
+- Weeks 7-8: demo video, write-up, outreach.
+
+If you're in, I'll write the exact week-1 setup for your machine: environment, dataset download, the split check and the first baseline run. Should I do that?
+
+ME
+
+If you're giving me this idea, tell me where can I find the data set for this? Where can I find the CCTV where there is a leopard moving around?
+
+CLAUDE
+
+Short version: the leopard identity data is free and easy to get. Real Mumbai CCTV is not, and I'd plan around that from day one.
+
+## Where to get the identity data (this is what you train on)
+- **LeopardID2022**: the main one. It was published by WildMe from Botswana Predator Conservation Trust data, and it contains both day-time and night-time photos of widely varying quality. The varied quality makes it a decent stand-in for CCTV conditions.
+- **LeopardID102** (102 individuals, 717 labeled images) is also in the same library, which added it in July 2026.
+- **How to download:** install the package with `pip install wildlife-datasets`, which can mass download these datasets, convert them to a unified format and fix some wrong labels. The docs note that LeopardID2022 needed its unknown animals renamed. Check the docs page for the exact loader call and any Kaggle or terms requirements, since some datasets need them.
+- **WildlifeReID-10k** includes LeopardID2022 with the similarity-aware splits I mentioned, and a baseline to compare against.
+
+## Where to get data for the detector (finding the leopard in a frame)
+- Roboflow Universe has several leopard detection sets. For example, one has 4,938 images but is split 100% train, with no validation or test sets. Another lists a CC BY 4.0 license. Check the license on each one before using it, and make your own validation split.
+- LILA BC hosts large public camera-trap collections, some with leopard labels. I didn't verify that in this search, so check the current list yourself.
+
+## The honest answer on CCTV
+I found no public dataset of Mumbai leopard CCTV. Three reasons you should expect that:
+- **Clips are copyrighted or private.** Widely shared videos from news and social media belong to whoever shot them. Don't scrape them into a dataset or redistribute them.
+- **They don't have identity labels.** Even if you had the clips, nobody has labeled which leopard it is, so you couldn't measure identification accuracy on them. At most you could test whether your detector finds the animal.
+- **Camera-trap data from SGNP belongs to researchers and the forest department.** It's sensitive, and exact locations of leopards shouldn't be public.
+
+## What I'd do instead
+1. **Train and evaluate identity** on LeopardID2022 and LeopardID102 with the proper splits.
+2. **Make your own "CCTV conditions"** by degrading test images: grayscale infrared look, motion blur, compression, low resolution, partial crops. Measure how accuracy drops and report it honestly.
+3. **For the demo's visuals**, use clips you have permission to use, or your own, or properly licensed footage. A detection-only demo on a CCTV-style clip is fine if you say that identity was tested on the datasets above.
+4. **Ask the experts for real data, later.** Once you have working results, write to the Centre for Wildlife Studies or the SGNP forest office with your demo, say exactly what you've built, and ask if they'd advise or share anything. Don't open with a data request, and don't imply they've endorsed the project.
+
+If you want, I can write the week-1 setup next: environment, download script, the split check and the first baseline run, sized for your RTX 3050. Should I?
+
+ME
+
+Okay, so write a detailed MD file for all the things I have to do and all the things so I can directly hand it to the coding agent and it would build the entire thing for me. Also, I'm pasting this entire sort chat too.
+
+I'll write the spec as a Markdown file you can hand straight to your coding agent.
+
+The spec is in `SPOTCHECK_AGENT_SPEC.md`. It has 10 phases, each with tasks and acceptance criteria, plus the repo layout, the evaluation protocol and a ready-to-paste first prompt at the end.
+
+- **No chat attached:** the pasted chat didn't come through. I wrote the spec from this conversation, so if you wanted something from that chat included, paste it and I'll add it.
+- **Library names are from memory:** the wildlife-datasets loaders, the MegaDescriptor model IDs and the LightGlue availability could be wrong in places. The spec tells the agent to verify each against the real docs and log any differences in `docs/DEVIATIONS.md`.
+- **Fabricated results:** the agent is told never to make up numbers and to report "NOT RUN" for anything it didn't run. Still read its output yourself.
+- **Your GPU:** the spec assumes the RTX 3050 has about 4 GB of VRAM. Run `nvidia-smi` first, since a different amount changes which model sizes are practical.
+- **Your part:** the file ends with a short list of things only you can do, like recording the demo, reading `HOW_IT_WORKS.md` until you can explain every decision, and contacting experts.
+
+Open your coding agent in an empty folder, put the file there, and paste the prompt from the last section of the spec.
+
+ME
+
+Don't give me this half-baked file. I wanted to cook your 100% and give me a very detailed MD file where you give everything from the day, from the location, from fetching data set on how, what are the steps you should build, what are the sprints you should plan, what is the actual thing we are building, and all and all and all along.
+
+CLAUDE
+
+I've finished writing the full plan file and am now handing it over.
+
+`SPOTCHECK_MASTER_PLAN.md` is the full version, and it replaces the shorter spec I gave you earlier. I checked the dataset and library details against their official pages first, and anything I couldn't check is marked [VERIFY] for the agent to confirm.
+
+**What's inside**
+- **What we're building:** the problem, the product, the scope, and how to describe what is and isn't new.
+- **Where the data is and how to fetch it:** exact links and commands for LeopardID2022 (LILA), LeopardID102 (Hugging Face) and optional CzechLynx (Kaggle), plus a fallback if a download needs manual steps.
+- **Setup for your laptop:** Nobara, `uv` with Python 3.12, and 4 GB VRAM rules.
+- **The technical design:** the folder layout, leak-proof splits, the CCTV-degradation module, the models, training, open-set rejection, calibration, and the detector.
+- **Experiments and schedule:** 13 experiments, then 9 sprints with dated day-by-day tasks from Thursday December 17, 2026 to a Sunday February 14, 2027 launch, with a review gate after each sprint.
+- **Also included:** testing, docs, risks, the job-search track, config examples, and ready-to-paste prompts for the agent.
+
+**Things I found that you should know**
+- **Better dataset facts:** LeopardID2022 already comes with viewpoint labels and bounding boxes, so you may not need a separate detector dataset. LeopardID102's 148 unlabeled images are not guaranteed to be unknown leopards, so the plan doesn't treat them that way.
+- **Licenses need a decision from you.** The `wildlife-datasets` library is AGPL-3.0, and the MegaDescriptor weights are non-commercial (CC BY-NC). That affects how you license your repo. It's flagged in the plan for you to decide, and it's not legal advice.
+- **The pasted chat:** it didn't come through again, so I built the plan from this conversation.
+- **Dates:** the schedule assumes about 2 to 3 hours a day from you. If exams fall inside a sprint, shift the dates. The cut order if you fall behind is in the plan.
+
+Put the file in an empty folder, open your coding agent there, and paste the kickoff prompt from Section 16.1. Check `nvidia-smi` first to confirm your VRAM.
+
