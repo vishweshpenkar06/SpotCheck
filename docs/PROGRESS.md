@@ -24,3 +24,7 @@ D-010 (cache incl. test images; no labels used before final eval), D-011 (0.90 p
 
 ## Remaining owner-only work (Sprint 8)
 Record demo video, make repo public, post, outreach for feedback, read HOW_IT_WORKS aloud / mock interview, manual webcam/RTSP check.
+
+## Docker image build (2027-01-01)
+- `docker build -f docker/Dockerfile -t spotcheck-api:test .` succeeded: `spotcheck-api:test` 3.59 GB (CPU PyTorch); container import smoke `import spotcheck, spotcheck.api` OK.
+- Compose file mounts data/interim, data/splits, checkpoints, configs/calibration.json read-only at runtime; nothing data/weights baked into the image.
