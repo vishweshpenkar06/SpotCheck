@@ -82,12 +82,23 @@ spotcheck/
 
 ## 3. Data contract
 `data/interim/leopards.parquet` columns:
-`image_id, path, identity, viewpoint, bbox, timestamp, source_dataset, is_unlabeled, width, height, day_night_guess, camera` (camera only D2 → nullable everywhere).
+`row_id, image_id, path, identity, viewpoint, bbox, timestamp, source_dataset, is_unlabeled, width, height, day_night_guess, camera` (camera only D2 → nullable everywhere).
+- `image_id` = stable **file key** (relative path; unique per raw image file). D1: 6,795 image_ids / 6,825 rows (30 double-annotated images); D2: one row per image (865).
+- `row_id` = unique row key (dataset + raw annotation id/image).
 - `bbox` = `[x, y, w, h]` in original image pixels (D1), null for D2.
-- `viewpoint` = D1 `orientation` value; null D2.
-- `is_unlabeled` = true where loader identity == `"unknown"` (D1 `____`, D2 `No_ID`). Never a ground-truth "unknown individual" for open-set evaluation.
-- One row per **sighting** (D1 may have >1 row per `image_id`); all rows of one image stay in the same split.
+- `viewpoint` = D1 `viewpoint` value (`left, right, back, front, down, null`; collapsed to flank classes `left/right/other` for modelling); null D2.
+- `timestamp` = D1 all null (date_captured None); D2 parsed date where present (19 rows undated = all No_ID).
+- `is_unlabeled` = true where identity == `"unknown"` (D1 `"____"` 19 rows, all on known-annotated frames; D2 `No_ID` 148). Never a ground-truth "unknown individual" for open-set evaluation; excluded from identity splits.
+- All rows of one `image_id` stay in the same split; multi-identity files → train only or excluded (see Sprint 1).
 - `day_night_guess`: documented brightness/saturation heuristic, analysis only.
+
+## 3b. Evaluation protocol notes (contamination + clean benchmark)
+- **MegaDescriptor (M1) was pretrained on D1 (5,373 rows, all 430 identities).** So D1 is `in-domain (pretraining-contaminated)` for M1 and M3; never call M1 zero-shot on D1.
+- **D2 (LeopardID102) is the clean headline benchmark** for M1/M3/M4 (absent from MegaDescriptor pretraining); D2 is small (717 labeled frames / 101 identity folders / 72 ids ≥3) → report n + CI.
+- **D1 is clean for M0 and M2**; M2 (DINOv2) is the clean D1 comparator; E2b reports leakage inflation (random vs grouped split) + contamination gap (M1−M2 on D1 vs D2).
+- **Selection rules:** signal = best mean val AUROC rank across D1+D2 (tie → D2); calibration + τ fitted per dataset on its own val (never transferred); deployed default τ = D2-fitted; deployable embedder = highest D2-val (detector-crop) closed top-1 (tie → D1 val).
+- **Test access:** allowlisted final scripts only, frozen configs, ledger `results/test_access_log.jsonl`; test robustness default on D2 (clean), subset frozen in `configs/eval.yaml`.
+- M0 uses a pre-registered reduced protocol (medoid gallery per known identity + stratified query sample); never M1-pruned open-set AUROC.
 
 ## 4. Contracts
 - **Embedder:** `embed(list[PIL.Image]) -> np.ndarray[N,D]`, L2-normalized; `models/base.py` protocol. M0 exposes `score(query_img, gallery_imgs)`.

@@ -6,7 +6,7 @@ How the agent runs this project end-to-end with self-verified gates. Owner revie
 1. **Never invent numbers.** Anything not run is `NOT RUN`. Every number in docs/README traces to a file under `results/`; `make verify` must exit 0 at G7.
 2. **Verify before use.** Every `[VERIFY]` item is checked against the installed library/doc and the outcome written to `docs/VERIFY_LOG.md` (claim | command/version | date | outcome). If reality differs, follow reality + log a deviation.
 3. **Protocol freeze after G2.** Splits (hashes), degradation params, metric definitions, threshold/signal selection rules are frozen in tag `protocol-freeze-v1`. Post-freeze changes need a numbered deviation and owner approval.
-4. **Test-set access policy.** Validation is for all tuning/selection (E1–E3, E5–E8 development, threshold, calibration, detector threshold). Test partitions are read only by runs that satisfy all: (a) config/checkpoint frozen (hash recorded), (b) invoked as a final eval (`make final-eval`, or `scripts/*.py --final` allowlisted in `configs/eval.yaml`), (c) appended to `results/test_access_log.jsonl` with timestamp, commit, script, config hash, seed, rows read. Any other test read = protocol violation → revert + deviation. E1/E2/E3 run on **validation only** (deviation from master §8's "val/test" wording; final test numbers come from `make final-eval`).
+4. **Test-set access policy.** Validation is for all tuning/selection (E1–E3, E5–E8 development, threshold, calibration, detector threshold). Test partitions are read only by runs that satisfy all: (a) config/checkpoint frozen (hash recorded), (b) invoked as a final eval (`make final-eval`, or `scripts/*.py --final` allowlisted in `configs/eval.yaml`), (c) appended to `results/test_access_log.jsonl` with timestamp, commit, script, config hash, seed, dataset, partitions read. Any other test read = protocol violation → revert + deviation. E1/E2/E3 run on **validation only** (deviation from master §8's "val/test" wording; final test numbers come from `make final-eval`). **Never transfer τ or T across D1↔D2** — fit per dataset on its own val. D1 results for M1/M3 carry the `in-domain (pretraining-contaminated)` label; D2 is the clean headline benchmark.
 5. **Licenses & privacy.** AGPL-3.0 repo; weights/datasets never committed or baked into images; no scraping; no real animal locations; no secrets in git; no AI co-author trailer in commits (human author only).
 6. **Ask first (STOP)** before: anything paid, account/ToS/credential steps only the owner can do, deleting/archiving existing work, pushing to remote/publishing, installing system packages, changing scope, or >4 h on one blocker.
 
@@ -49,7 +49,7 @@ How the agent runs this project end-to-end with self-verified gates. Owner revie
   "seed": 42, "config_hash": "sha256:...", "commit": "abcdef1", "timestamp": "ISO8601",
   "command": "make baselines CONFIG=configs/eval.yaml",
   "metrics": { "...": 0.0 },
-  "meta": { "n_queries": 0, "n_identities": 0, "notes": "" }
+  "meta": { "n_queries": 0, "n_identities": 0, "contaminated": false, "notes": "" }
 }
 ```
 Metrics files missing metadata are invalid (schema test in `tests/test_results_schema.py`).
@@ -81,7 +81,7 @@ Owner-facing chat summary ≤15 lines: verdict, numbers from files, decisions ne
 | Any paid service needed | refuse + STOP (free-only) |
 
 ## 10. Make targets (final)
-`make setup` (uv venv py3.12 + deps) · `make test` · `make lint` · `make data` · `make eda` · `make splits` · `make degrade-fig` · `make baselines CONFIG=…` · `make robustness CONFIG=…` · `make train CONFIG=…` · `make calibrate CONFIG=…` · `make final-eval CONFIG=…` · `make detector` · `make live-spike` · `make demo` · `make live` · `make api` · `make docker` · `make report` · `make gate N` · `make verify` · `make clean-temp`.
+`make setup` (uv venv py3.12 + deps) · `make test` · `make lint` · `make data` · `make data-verify` · `make eda` · `make crops` · `make splits` · `make degrade-fig` · `make baselines CONFIG=…` · `make robustness CONFIG=…` · `make audit E2b` · `make train CONFIG=…` · `make calibrate CONFIG=…` · `make final-eval CONFIG=…` · `make detector` · `make live-spike` · `make demo` · `make live` · `make api` · `make docker` · `make report` · `make gate N` · `make verify` · `make clean-temp`.
 `make gate N` runs the gate checker for sprint N, writes `results/gates/gN.json`, exits non-zero on any FAIL.
 
 ## 11. Memory protocol
