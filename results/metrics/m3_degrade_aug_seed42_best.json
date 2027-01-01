@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "M3_M3_D1_val_seed42_20270101T101850",
+    "experiment": "M3",
+    "model": "M3",
+    "dataset": "D1",
+    "split": "val",
+    "split_hash": "sha256:42f98005982a3e81f342b3788b5099e51f4173848e12db221cdfbf80ae417f3b",
+    "seed": 42,
+    "config_hash": "sha256:d814a3c5f26bc0724803ad31c32bce9bb318e8d42feb1a2f3a6e2c58e0b1aef3",
+    "commit": "2231329",
+    "timestamp": "2027-01-01T10:18:50Z",
+    "command": "python scripts/train.py --config configs/train/degrade_aug.yaml",
+    "contaminated": true,
+    "augmentation": "degrade_aug",
+    "epochs_run": 8,
+    "epochs_configured": 8,
+    "split_seed": 42,
+    "val_rows": 267
+  },
+  "metrics": {
+    "checkpoint": "checkpoints/m3_degrade_aug_seed42.pt",
+    "checkpoint_sha256": "fbee1dcbbdbe033c23f128fe6046d9b2315dd05efb435b085f027523b12a0a81",
+    "epoch": 7,
+    "val_best": {
+      "top1": 0.45692883895131087,
+      "top5": 0.5805243445692884,
+      "balanced_top1": 0.32840722495894903,
+      "open_auroc_top1": null,
+      "n_val": 267
+    },
+    "val_last": {
+      "top1": 0.45692883895131087,
+      "top5": 0.5805243445692884,
+      "balanced_top1": 0.32840722495894903,
+      "open_auroc_top1": null,
+      "n_val": 267
+    },
+    "epochs_run": 8,
+    "seconds_total": 228.0,
+    "peak_vram_mb": 2252.4,
+    "n_train_rows": 3812,
+    "n_train_ids": 208,
+    "config_hash": "sha256:d814a3c5f26bc0724803ad31c32bce9bb318e8d42feb1a2f3a6e2c58e0b1aef3",
+    "commit": "2231329",
+    "augmentation": "degrade_aug",
+    "seed": 42
+  }
+}

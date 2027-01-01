@@ -8,7 +8,7 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 def _to_bgr(image: np.ndarray | Image.Image | str | Path) -> np.ndarray:

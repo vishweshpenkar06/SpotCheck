@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from spotcheck.data import splits as S  # noqa: E402
 from spotcheck.eval import harness as H  # noqa: E402
+from spotcheck.eval import metrics as M  # noqa: E402
 from spotcheck.models.base import load_embeddings  # noqa: E402
 from spotcheck.utils.results import write_result  # noqa: E402
 from spotcheck.utils.runmeta import build_metadata  # noqa: E402
@@ -42,7 +43,7 @@ def closed_top1(
         ge,
         g[["row_id", "image_id", "identity"]],
     )
-    return H.closed_set_metrics(preds)["top1"]
+    return M.closed_set_metrics(preds)["top1"]
 
 
 def main() -> None:
@@ -93,11 +94,11 @@ def main() -> None:
         grp_test += [r for r in idxs if r in test_set]
         grp_train += [r for r in idxs if r not in test_set]
 
-    meta = d1[["row_id", "image_id", "identity", "is_unknown", "viewpoint"]].copy()
+    meta = d1[["row_id", "image_id", "identity", "viewpoint"]].copy()
     meta["is_unknown"] = False
     out: dict = {
         "leakage_inflation": {},
-        "meta": {
+        "audit_meta": {
             "n_ids": len(elig),
             "ids_single_cluster_excluded_from_grouped": int(ids_single_cluster),
             "random_query": len(rand_test),
@@ -151,7 +152,7 @@ def main() -> None:
     ]
     for model, v in out["leakage_inflation"].items():
         lines.append(
-            f"- {model}: random-split top1={v['random_top1']:.3f} vs grouped-pHash top1={v['grouped_top1']:.3f} → inflation {v['inflation']:+.3f} (random queries {out['meta']['random_query']}, grouped queries {out['meta']['grouped_query']}, grouped gallery {out['meta']['grouped_gallery']}, single-cluster ids excluded {ids_single_cluster})"
+            f"- {model}: random-split top1={v['random_top1']:.3f} vs grouped-pHash top1={v['grouped_top1']:.3f} → inflation {v['inflation']:+.3f} (random queries {out['audit_meta']['random_query']}, grouped queries {out['audit_meta']['grouped_query']}, grouped gallery {out['audit_meta']['grouped_gallery']}, single-cluster ids excluded {ids_single_cluster})"
         )
     lines += ["", "## Contamination gap (M1 − M2 top1)", ""]
     for k, v in gap.items():

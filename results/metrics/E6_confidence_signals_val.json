@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "E6_ALL_D1+D2_val_seed42_20270101T102006",
+    "experiment": "E6",
+    "model": "ALL",
+    "dataset": "D1+D2",
+    "split": "val",
+    "split_hash": "sha256:73b326e9fe8e37c8b6590415eca47498806a597354df8b35a8b368e47d7358b1",
+    "seed": 42,
+    "config_hash": "sha256:b2fdcafd8164990d7bd341d350796d5b4a1c2822d24e057c45d3ed213255877b",
+    "commit": "2231329",
+    "timestamp": "2027-01-01T10:20:06Z",
+    "command": "scripts/calibrate.py --models M1 M2 M3 --datasets D1 D2 --deploy-model M3"
+  },
+  "tables": {
+    "per_model_dataset": {
+      "M1_D1": {
+        "top1_sim": {
+          "n_known": 267,
+          "n_unknown": 756,
+          "auroc": 0.724377266512098,
+          "fpr_at_95tpr": 0.8764044943820225
+        },
+        "margin": {
+          "n_known": 267,
+          "n_unknown": 756,
+          "auroc": 0.572563066008759,
+          "fpr_at_95tpr": 0.7602996254681648
+        },
+        "softmax_1": {
+          "n_known": 267,
+          "n_unknown": 756,
+          "auroc": 0.5822632423756019,
+          "fpr_at_95tpr": 0.7340823970037453
+        }
+      },
+      "M1_D2": {
+        "top1_sim": {
+          "n_known": 73,
+          "n_unknown": 121,
+          "auroc": 0.5742103475602853,
+          "fpr_at_95tpr": 0.8904109589041096
+        },
+        "margin": {
+          "n_known": 73,
+          "n_unknown": 121,
+          "auroc": 0.560624929242613,
+          "fpr_at_95tpr": 0.9041095890410958
+        },
+        "softmax_1": {
+          "n_known": 73,
+          "n_unknown": 121,
+          "auroc": 0.557002151024567,
+          "fpr_at_95tpr": 0.9315068493150684
+        }
+      },
+      "M2_D1": {
+        "top1_sim": {
+          "n_known": 267,
+          "n_unknown": 756,
+          "auroc": 0.7048926936567386,
+          "fpr_at_95tpr": 0.7902621722846442
+        },
+        "margin": {
+          "n_known": 267,
+          "n_unknown": 756,
+          "auroc": 0.6313932980599647,
+          "fpr_at_95tpr": 0.7340823970037453
+        },
+        "softmax_1": {
+          "n_known": 267,
+          "n_unknown": 756,
+          "auroc": 0.5522016130630363,
+          "fpr_at_95tpr": 0.9101123595505618
+        }
+      },
+      "M2_D2": {
+        "top1_sim": {
+          "n_known": 73,
+          "n_unknown": 121,
+          "auroc": 0.6273066908185214,
+          "fpr_at_95tpr": 0.9452054794520548
+        },
+        "margin": {
+          "n_known": 73,
+          "n_unknown": 121,
+          "auroc": 0.3858258802218952,
+          "fpr_at_95tpr": 1.0
+        },
+        "softmax_1": {
+          "n_known": 73,
+          "n_unknown": 121,
+          "auroc": 0.4459413562775954,
+          "fpr_at_95tpr": 0.9863013698630136
+        }
+      },
+      "M3_D1": {
+        "top1_sim": {
+          "n_known": 267,
+          "n_unknown": 756,
+          "auroc": 0.7319719398371084,
+          "fpr_at_95tpr": 0.8352059925093633
+        },
+        "margin": {
+          "n_known": 267,
+          "n_unknown": 756,
+          "auroc": 0.6134048708955075,
+          "fpr_at_95tpr": 0.7116104868913857
+        },
+        "softmax_1": {
+          "n_known": 267,
+          "n_unknown": 756,
+          "auroc": 0.6530130987059826,
+          "fpr_at_95tpr": 0.7228464419475655
+        }
+      },
+      "M3_D2": {
+        "top1_sim": {
+          "n_known": 73,
+          "n_unknown": 121,
+          "auroc": 0.5849654703951093,
+          "fpr_at_95tpr": 0.9178082191780822
+        },
+        "margin": {
+          "n_known": 73,
+          "n_unknown": 121,
+          "auroc": 0.5777199139590173,
+          "fpr_at_95tpr": 0.9178082191780822
+        },
+        "softmax_1": {
+          "n_known": 73,
+          "n_unknown": 121,
+          "auroc": 0.5823615985508888,
+          "fpr_at_95tpr": 0.958904109589041
+        }
+      }
+    },
+    "mean_auroc": {
+      "top1_sim": 0.6579540681299768,
+      "margin": 0.5569219930646262,
+      "softmax_1": 0.562130509999612
+    },
+    "chosen_signal": "top1_sim"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "E4_ALL_D1+D2_val_seed42_20270101T101953",
+    "experiment": "E4",
+    "model": "ALL",
+    "dataset": "D1+D2",
+    "split": "val",
+    "split_hash": "sha256:73b326e9fe8e37c8b6590415eca47498806a597354df8b35a8b368e47d7358b1",
+    "seed": 42,
+    "config_hash": "sha256:b2fdcafd8164990d7bd341d350796d5b4a1c2822d24e057c45d3ed213255877b",
+    "commit": "2231329",
+    "timestamp": "2027-01-01T10:19:53Z",
+    "command": "python scripts/make_e4e5.py"
+  },
+  "summary": {
+    "note": "D1 M1/M3 numbers are in-domain (pretraining-contaminated, D-002); D2 is clean (full-frame condition).",
+    "seeds": 1,
+    "table": {
+      "D1": {
+        "M1_megadesc_frozen": {
+          "top1": 0.4232209737827715,
+          "top5": 0.5767790262172284,
+          "balanced_top1": 0.2947454844006568,
+          "auroc_top1": 0.724377266512098,
+          "n_queries": 267,
+          "contaminated": true
+        },
+        "M2_dinov2_frozen": {
+          "top1": 0.4232209737827715,
+          "top5": 0.5468164794007491,
+          "balanced_top1": 0.312807881773399,
+          "auroc_top1": 0.7048926936567386,
+          "n_queries": 267,
+          "contaminated": false
+        },
+        "M3_no_aug_seed42": {
+          "top1": 0.4756554307116105,
+          "top5": 0.5880149812734082,
+          "balanced_top1": 0.3497536945812808,
+          "auroc_top1": 0.7319719398371084,
+          "n_queries": 267,
+          "contaminated": true
+        },
+        "M3_degrade_aug_seed42": {
+          "top1": 0.45692883895131087,
+          "top5": 0.5805243445692884,
+          "balanced_top1": 0.32840722495894903,
+          "auroc_top1": 0.7258486415789787,
+          "n_queries": 267,
+          "contaminated": true
+        }
+      },
+      "D2": {
+        "M1_megadesc_frozen": {
+          "top1": 0.1643835616438356,
+          "top5": 0.3561643835616438,
+          "balanced_top1": 0.17647058823529413,
+          "auroc_top1": 0.5742103475602853,
+          "n_queries": 73,
+          "contaminated": false
+        },
+        "M2_dinov2_frozen": {
+          "top1": 0.136986301369863,
+          "top5": 0.3150684931506849,
+          "balanced_top1": 0.18137254901960784,
+          "auroc_top1": 0.6273066908185214,
+          "n_queries": 73,
+          "contaminated": false
+        },
+        "M3_no_aug_seed42": {
+          "top1": 0.1780821917808219,
+          "top5": 0.3287671232876712,
+          "balanced_top1": 0.18137254901960784,
+          "auroc_top1": 0.5849654703951093,
+          "n_queries": 73,
+          "contaminated": false
+        },
+        "M3_degrade_aug_seed42": {
+          "top1": 0.1780821917808219,
+          "top5": 0.3424657534246575,
+          "balanced_top1": 0.18137254901960784,
+          "auroc_top1": 0.5743235593795992,
+          "n_queries": 73,
+          "contaminated": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "E4_M3_D2_val_seed42_20270101T101951",
+    "experiment": "E4",
+    "model": "M3",
+    "dataset": "D2",
+    "split": "val",
+    "split_hash": "sha256:3d4227e7a867dd92c9b2d6db5752cdd3d91a7bd8b7042c2f47cbed96691ade69",
+    "seed": 42,
+    "config_hash": "sha256:b2fdcafd8164990d7bd341d350796d5b4a1c2822d24e057c45d3ed213255877b",
+    "commit": "2231329",
+    "timestamp": "2027-01-01T10:19:51Z",
+    "command": "scripts/eval_m3.py --checkpoint checkpoints/m3_no_aug_seed42.pt --aug no_aug --seed 42 --datasets D1 D2",
+    "contaminated": false,
+    "augmentation": "no_aug",
+    "checkpoint": "checkpoints/m3_no_aug_seed42.pt"
+  },
+  "metrics": {
+    "closed": {
+      "n_queries": 73,
+      "n_identities": 34,
+      "top1": 0.1780821917808219,
+      "top5": 0.3287671232876712,
+      "balanced_top1": 0.18137254901960784,
+      "worst_decile_recall": 0.0
+    },
+    "open": {
+      "top1_sim": {
+        "n_known": 73,
+        "n_unknown": 121,
+        "auroc": 0.5849654703951093,
+        "fpr_at_95tpr": 0.9178082191780822
+      }
+    }
+  },
+  "meta_details": {
+    "split": "val",
+    "n": 194
+  }
+}

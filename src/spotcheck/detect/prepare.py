@@ -12,7 +12,7 @@ import yaml
 
 from ..data.splits import load_split
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 def image_split_map(d1: pd.DataFrame, split_seed: int = 42, root: Path = REPO_ROOT) -> dict[str, str]:
@@ -49,9 +49,37 @@ def build_yolo_dataset(
         (out / "images" / sp).mkdir(parents=True, exist_ok=True)
         (out / "labels" / sp).mkdir(parents=True, exist_ok=True)
 
+    from concurrent.futures import ThreadPoolExecutor
+
     counts = {"train": 0, "val": 0, "test": 0}
     boxes_total = {"train": 0, "val": 0, "test": 0}
     manifest_rows = []
+    img_tasks = []
+
+    def _copy_resize(src_path, dest_path, resize):
+        if dest_path.exists():
+            return True
+        if resize:
+            from PIL import Image
+
+            try:
+                with Image.open(src_path) as im:
+                    im = im.convert("RGB")
+                    im.thumbnail((resize, resize), Image.Resampling.LANCZOS)
+                    im.save(dest_path, quality=90)
+                return True
+            except Exception:
+                return False
+        try:
+            os.symlink(src_path.resolve(), dest_path)
+        except FileExistsError:
+            pass
+        except OSError:
+            from shutil import copy2
+
+            copy2(src_path, dest_path)
+        return True
+
     for image_id, grp in d1.groupby("image_id"):
         sp = imap[image_id]
         src = root / grp["path"].iloc[0]
@@ -85,29 +113,13 @@ def build_yolo_dataset(
         link_img = out / "images" / sp / fname
         label_path = out / "labels" / sp / f"{stem}.txt"
         label_path.write_text("\n".join(lines) + "\n")
-        if not link_img.exists():
-            if resize_to:
-                from PIL import Image
-
-                try:
-                    with Image.open(src) as im:
-                        im = im.convert("RGB")
-                        im.thumbnail((resize_to, resize_to), Image.Resampling.LANCZOS)
-                        im.save(link_img, quality=90)
-                except Exception:
-                    continue
-            else:
-                try:
-                    os.symlink(src.resolve(), link_img)
-                except FileExistsError:
-                    pass
-                except OSError:
-                    from shutil import copy2
-
-                    copy2(src, link_img)
+        img_tasks.append((src, link_img, resize_to))
         counts[sp] += 1
         boxes_total[sp] += len(lines)
         manifest_rows.append({"image_id": image_id, "split": sp, "file": fname, "n_boxes": len(lines)})
+
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(lambda t: _copy_resize(t[0], t[1], t[2]), img_tasks))
 
     data_yaml = {
         "path": str(out.resolve()),

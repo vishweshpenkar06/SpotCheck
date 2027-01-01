@@ -4,13 +4,14 @@ models: [M0, M1, M2, M3]
 gallery_partition: train
 confidence_signals: [top1, margin, softmax_T]
 softmax_T_grid: [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0]
-confidence_signal: null          # chosen on validation in Sprint 4 (E6)
+confidence_signal: top1_sim      # chosen on validation (E6): highest mean AUROC across D1+D2 val (0.658 vs margin 0.557, softmax_1 0.562)
 threshold_rule:
   type: target_precision
   value: 0.90
   on: val
   per_dataset: true
-calibration: null                # chosen on validation in Sprint 4 (E7): temperature | isotonic
+  fallback: best_achievable_precision_with_at_least_1_accepted   # target_met recorded per dataset/model (D-011)
+calibration: temperature         # chosen on validation (E7): temperature scaling both targets; isotonic kept in E7 for comparison (step/tie artefacts + optimistic val ECE)
 ece_bins: 15
 ece_adaptive_bins: 10
 bootstrap: {n: 1000, ci: 0.95, cluster: identity, seed: 12345}

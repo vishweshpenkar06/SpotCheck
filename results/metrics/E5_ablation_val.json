@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "E5_M3_D1+D2_val_seed42_20270101T101953",
+    "experiment": "E5",
+    "model": "M3",
+    "dataset": "D1+D2",
+    "split": "val",
+    "split_hash": "sha256:73b326e9fe8e37c8b6590415eca47498806a597354df8b35a8b368e47d7358b1",
+    "seed": 42,
+    "config_hash": "sha256:b2fdcafd8164990d7bd341d350796d5b4a1c2822d24e057c45d3ed213255877b",
+    "commit": "2231329",
+    "timestamp": "2027-01-01T10:19:53Z",
+    "command": "python scripts/make_e4e5.py"
+  },
+  "summary": {
+    "note": "n=1 training seed (seed 42) \u2014 no std reported; D1 is in-domain for M3 (contaminated via M1 init), D2 clean full-frame.",
+    "ablation": {
+      "D1": {
+        "no_aug": {
+          "top1": 0.4756554307116105,
+          "top5": 0.5880149812734082,
+          "balanced_top1": 0.3497536945812808,
+          "auroc_top1": 0.7319719398371084,
+          "n_queries": 267,
+          "contaminated": true
+        },
+        "degrade_aug": {
+          "top1": 0.45692883895131087,
+          "top5": 0.5805243445692884,
+          "balanced_top1": 0.32840722495894903,
+          "auroc_top1": 0.7258486415789787,
+          "n_queries": 267,
+          "contaminated": true
+        },
+        "n_seeds": 1,
+        "delta_top1": -0.018726591760299616,
+        "delta_auroc_top1": -0.006123298258129739,
+        "delta_balanced_top1": -0.021346469622331776
+      },
+      "D2": {
+        "no_aug": {
+          "top1": 0.1780821917808219,
+          "top5": 0.3287671232876712,
+          "balanced_top1": 0.18137254901960784,
+          "auroc_top1": 0.5849654703951093,
+          "n_queries": 73,
+          "contaminated": false
+        },
+        "degrade_aug": {
+          "top1": 0.1780821917808219,
+          "top5": 0.3424657534246575,
+          "balanced_top1": 0.18137254901960784,
+          "auroc_top1": 0.5743235593795992,
+          "n_queries": 73,
+          "contaminated": false
+        },
+        "n_seeds": 1,
+        "delta_top1": 0.0,
+        "delta_auroc_top1": -0.010641911015510042,
+        "delta_balanced_top1": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "E2_M2_D1_val_seed42_20270101T095144",
+    "experiment": "E2",
+    "model": "M2",
+    "dataset": "D1",
+    "split": "val",
+    "split_hash": "sha256:42f98005982a3e81f342b3788b5099e51f4173848e12db221cdfbf80ae417f3b",
+    "seed": 42,
+    "config_hash": "sha256:b2fdcafd8164990d7bd341d350796d5b4a1c2822d24e057c45d3ed213255877b",
+    "commit": "2231329",
+    "timestamp": "2027-01-01T09:51:44Z",
+    "command": "scripts/run_baselines.py --models M1 M2 --datasets D1 D2 --n-boot 1000",
+    "contaminated": false,
+    "gallery_n": 3812,
+    "query_n": 1023,
+    "crop_size": 512,
+    "label": "clean"
+  },
+  "metrics": {
+    "closed": {
+      "n_queries": 267,
+      "n_identities": 203,
+      "top1": 0.4232209737827715,
+      "top5": 0.5468164794007491,
+      "balanced_top1": 0.312807881773399,
+      "worst_decile_recall": 0.0
+    },
+    "closed_viewpoint": {
+      "left": {
+        "n": 83,
+        "top1": 0.3493975903614458,
+        "balanced_top1": 0.2986111111111111
+      },
+      "right": {
+        "n": 128,
+        "top1": 0.46875,
+        "balanced_top1": 0.32608695652173914
+      },
+      "other": {
+        "n": 56,
+        "top1": 0.42857142857142855,
+        "balanced_top1": 0.36363636363636365
+      }
+    },
+    "open": {
+      "top1_sim": {
+        "n_known": 267,
+        "n_unknown": 756,
+        "auroc": 0.7048926936567386,
+        "fpr_at_95tpr": 0.7902621722846442
+      },
+      "margin": {
+        "n_known": 267,
+        "n_unknown": 756,
+        "auroc": 0.6313932980599647,
+        "fpr_at_95tpr": 0.7340823970037453
+      },
+      "softmax_1": {
+        "n_known": 267,
+        "n_unknown": 756,
+        "auroc": 0.5522016130630363,
+        "fpr_at_95tpr": 0.9101123595505618
+      }
+    },
+    "n_queries": 1023,
+    "n_known": 267,
+    "n_unknown": 756
+  },
+  "bootstrap": {
+    "top1": {
+      "point": 0.4232209737827715,
+      "ci_low": 0.3345196768517038,
+      "ci_high": 0.5017677411947801,
+      "n_boot": 1000,
+      "ci": 0.95
+    },
+    "auroc": {
+      "point": 0.7048926936567386,
+      "ci_low": 0.5786335319007044,
+      "ci_high": 0.7808039830653014,
+      "n_boot": 1000,
+      "ci": 0.95
+    },
+    "aurc": {
+      "point": 0.7718723012091355,
+      "ci_low": 0.6740654711372129,
+      "ci_high": 0.8513301852289011,
+      "n_boot": 1000,
+      "ci": 0.95
+    }
+  },
+  "meta_details": {
+    "n_gallery": 3812,
+    "n_queries": 1023,
+    "n_unknown": 756,
+    "n_known": 267,
+    "contaminated": false
+  }
+}

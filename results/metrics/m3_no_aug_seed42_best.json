@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "M3_M3_D1_val_seed42_20270101T101456",
+    "experiment": "M3",
+    "model": "M3",
+    "dataset": "D1",
+    "split": "val",
+    "split_hash": "sha256:42f98005982a3e81f342b3788b5099e51f4173848e12db221cdfbf80ae417f3b",
+    "seed": 42,
+    "config_hash": "sha256:7cfe1a2ad9745d452386ea0cc647267540ee09f0c31f5f242e579987c663eefa",
+    "commit": "2231329",
+    "timestamp": "2027-01-01T10:14:56Z",
+    "command": "python scripts/train.py --config configs/train/no_aug.yaml",
+    "contaminated": true,
+    "augmentation": "no_aug",
+    "epochs_run": 8,
+    "epochs_configured": 8,
+    "split_seed": 42,
+    "val_rows": 267
+  },
+  "metrics": {
+    "checkpoint": "checkpoints/m3_no_aug_seed42.pt",
+    "checkpoint_sha256": "8e65353fc007913106f3bafd635e85dbbe2c46806ee811fb6d3c3f0e76a5771f",
+    "epoch": 7,
+    "val_best": {
+      "top1": 0.4756554307116105,
+      "top5": 0.5880149812734082,
+      "balanced_top1": 0.3497536945812808,
+      "open_auroc_top1": null,
+      "n_val": 267
+    },
+    "val_last": {
+      "top1": 0.4756554307116105,
+      "top5": 0.5880149812734082,
+      "balanced_top1": 0.3497536945812808,
+      "open_auroc_top1": null,
+      "n_val": 267
+    },
+    "epochs_run": 8,
+    "seconds_total": 204.7,
+    "peak_vram_mb": 2252.4,
+    "n_train_rows": 3812,
+    "n_train_ids": 208,
+    "config_hash": "sha256:7cfe1a2ad9745d452386ea0cc647267540ee09f0c31f5f242e579987c663eefa",
+    "commit": "2231329",
+    "augmentation": "no_aug",
+    "seed": 42
+  }
+}

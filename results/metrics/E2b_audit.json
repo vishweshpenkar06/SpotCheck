@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "E2b_ALL_D1_val_seed42_20270101T095637",
+    "experiment": "E2b",
+    "model": "ALL",
+    "dataset": "D1",
+    "split": "val",
+    "split_hash": "sha256:42f98005982a3e81f342b3788b5099e51f4173848e12db221cdfbf80ae417f3b",
+    "seed": 42,
+    "config_hash": "sha256:b2fdcafd8164990d7bd341d350796d5b4a1c2822d24e057c45d3ed213255877b",
+    "commit": "2231329",
+    "timestamp": "2027-01-01T09:56:37Z",
+    "command": "scripts/run_e2b_audit.py",
+    "contaminated": false
+  },
+  "summary": {
+    "leakage_inflation": {
+      "M1": {
+        "random_top1": 0.7150259067357513,
+        "grouped_top1": 0.5838278931750742,
+        "inflation": 0.13119801356067706
+      },
+      "M2": {
+        "random_top1": 0.6646928201332346,
+        "grouped_top1": 0.4198813056379822,
+        "inflation": 0.2448115144952524
+      }
+    },
+    "audit_meta": {
+      "n_ids": 298,
+      "ids_single_cluster_excluded_from_grouped": 0,
+      "random_query": 1351,
+      "grouped_query": 1348,
+      "grouped_gallery": 5244
+    },
+    "contamination_gap": {
+      "M1_minus_M2_D1_top1": {
+        "M1": 0.4232209737827715,
+        "M2": 0.4232209737827715,
+        "diff": 0.0
+      },
+      "M1_minus_M2_D2_top1": {
+        "M1": 0.1643835616438356,
+        "M2": 0.136986301369863,
+        "diff": 0.0273972602739726
+      }
+    }
+  },
+  "leakage_inflation": {
+    "M1": {
+      "random_top1": 0.7150259067357513,
+      "grouped_top1": 0.5838278931750742,
+      "inflation": 0.13119801356067706
+    },
+    "M2": {
+      "random_top1": 0.6646928201332346,
+      "grouped_top1": 0.4198813056379822,
+      "inflation": 0.2448115144952524
+    }
+  },
+  "audit_meta": {
+    "n_ids": 298,
+    "ids_single_cluster_excluded_from_grouped": 0,
+    "random_query": 1351,
+    "grouped_query": 1348,
+    "grouped_gallery": 5244
+  },
+  "contamination_gap": {
+    "M1_minus_M2_D1_top1": {
+      "M1": 0.4232209737827715,
+      "M2": 0.4232209737827715,
+      "diff": 0.0
+    },
+    "M1_minus_M2_D2_top1": {
+      "M1": 0.1643835616438356,
+      "M2": 0.136986301369863,
+      "diff": 0.0273972602739726
+    }
+  }
+}

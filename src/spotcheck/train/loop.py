@@ -16,6 +16,7 @@ import torch.nn as nn
 from ..data import dataset as D
 from ..data import splits as S
 from ..eval import harness as H
+from ..eval import metrics as M
 from ..models.base import l2_normalize
 from ..utils.config import config_hash, load_yaml
 from ..utils.logging import JsonlLogger, get_logger
@@ -28,7 +29,7 @@ from .sampler import PKSampler
 
 log = get_logger("spotcheck.train")
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[3]
 CKPT_DIR = ROOT / "checkpoints"
 LOG_DIR = ROOT / "results/logs"
 MET_DIR = ROOT / "results/metrics"
@@ -87,8 +88,8 @@ def _evaluate(model: nn.Module, gallery: pd.DataFrame, val: pd.DataFrame, device
         ge,
         gallery[["row_id", "image_id", "identity"]],
     )
-    closed = H.closed_set_metrics(preds)
-    op = H.open_set_metrics(preds, "top1_sim")
+    closed = M.closed_set_metrics(preds)
+    op = M.open_set_metrics(preds, "top1_sim")
     return {
         "top1": closed["top1"],
         "top5": closed["top5"],

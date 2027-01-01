@@ -19,19 +19,15 @@ class ArcFaceHead(nn.Module):
 
     def forward(self, features: torch.Tensor, labels: torch.Tensor) -> torch.Tensor:
         """Return scaled logits with additive angular margin applied to target classes."""
-        f = F.normalize(features, dim=1)
-        w = F.normalize(self.weight, dim=1)
+        # compute in float32 so the margin edit works under AMP (half) too
+        f = F.normalize(features.float(), dim=1)
+        w = F.normalize(self.weight.float(), dim=1)
         cos = torch.clamp(f @ w.t(), -1.0 + 1e-6, 1.0 - 1e-6)
-        logits = cos * 1.0
+        logits = cos
         if self.margin > 0:
             theta = torch.acos(cos)
-            target = cos.clone()
-            target[torch.arange(len(labels)), labels] = torch.cos(
-                theta[torch.arange(len(labels)), labels] + self.margin
-            )
-            # keep non-target cosines unchanged, use margin-adjusted cosine for target class
-            margin_cos = target
-            # standard formulation: logits for target replaced by cos(theta + m)
+            margin_cos = torch.cos(theta + self.margin)
+            # replace only target-class cosines with cos(theta + m)
             logits = torch.where(F.one_hot(labels, cos.shape[1]).bool(), margin_cos, cos)
         return logits * self.scale
 

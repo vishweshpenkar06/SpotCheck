@@ -1,0 +1,29 @@
+{
+  "frames": 121,
+  "clip": "results/demo/synthetic_clip.mp4",
+  "annotated": "results/demo/spike_live.mp4",
+  "detector": "detector_v0_best.pt",
+  "every": 3,
+  "detect_ms_median": 6.215929000973119,
+  "detect_ms_p95": 8.446048999030607,
+  "loop_fps": 77.45772866714489,
+  "n_detections_events": 97,
+  "best_conf": 0.8047625422477722,
+  "timestamp": "2027-01-01T10:09:36Z",
+  "note": "spike \u2014 not citable; synthetic clip from D2 No_ID stills",
+  "peak_vram_mb": 50.8,
+  "freeze_identify_top3_M1": [
+    {
+      "identity": "9ec659d2-2183-4f55-8882-1fe87e13d5f4",
+      "score": 0.7005
+    },
+    {
+      "identity": "93628969-5284-4115-b362-137abf93aacb",
+      "score": 0.6106
+    },
+    {
+      "identity": "a566ddcd-8bf8-4f8e-9a61-f434b01b0799",
+      "score": 0.6041
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "meta": {
+    "run_id": "viewpoint_ALL_D1_val_seed42_20270101T101225",
+    "experiment": "viewpoint",
+    "model": "ALL",
+    "dataset": "D1",
+    "split": "val",
+    "split_hash": "sha256:42f98005982a3e81f342b3788b5099e51f4173848e12db221cdfbf80ae417f3b",
+    "seed": 42,
+    "config_hash": "sha256:b2fdcafd8164990d7bd341d350796d5b4a1c2822d24e057c45d3ed213255877b",
+    "commit": "2231329",
+    "timestamp": "2027-01-01T10:12:25Z",
+    "command": "python scripts/viewpoint_eval.py"
+  },
+  "summary": {
+    "unrestricted": {
+      "M1": {
+        "name": "unrestricted",
+        "top1": 0.4232209737827715,
+        "top5": 0.5767790262172284,
+        "balanced_top1": 0.2947454844006568,
+        "auroc": 0.724377266512098,
+        "per_viewpoint": {
+          "left": {
+            "n": 83,
+            "top1": 0.27710843373493976,
+            "balanced_top1": 0.24305555555555555
+          },
+          "right": {
+            "n": 128,
+            "top1": 0.484375,
+            "balanced_top1": 0.3188405797101449
+          },
+          "other": {
+            "n": 56,
+            "top1": 0.5,
+            "balanced_top1": 0.375
+          }
+        }
+      },
+      "M2": {
+        "name": "unrestricted",
+        "top1": 0.4232209737827715,
+        "top5": 0.5468164794007491,
+        "balanced_top1": 0.312807881773399,
+        "auroc": 0.7048926936567386,
+        "per_viewpoint": {
+          "left": {
+            "n": 83,
+            "top1": 0.3493975903614458,
+            "balanced_top1": 0.2986111111111111
+          },
+          "right": {
+            "n": 128,
+            "top1": 0.46875,
+            "balanced_top1": 0.32608695652173914
+          },
+          "other": {
+            "n": 56,
+            "top1": 0.42857142857142855,
+            "balanced_top1": 0.36363636363636365
+          }
+        }
+      }
+    },
+    "oracle_restricted": {
+      "M1": {
+        "name": "oracle same-flank restriction",
+        "top1": 0.3707865168539326,
+        "top5": 0.5243445692883895,
+        "balanced_top1": 0.23973727422003283,
+        "auroc": 0.714518558151517,
+        "per_viewpoint": {
+          "left": {
+            "n": 83,
+            "top1": 0.20481927710843373,
+            "balanced_top1": 0.1759259259259259
+          },
+          "right": {
+            "n": 128,
+            "top1": 0.421875,
+            "balanced_top1": 0.25
+          },
+          "other": {
+            "n": 56,
+            "top1": 0.5,
+            "balanced_top1": 0.375
+          }
+        }
+      },
+      "M2": {
+        "name": "oracle same-flank restriction",
+        "top1": 0.38202247191011235,
+        "top5": 0.49812734082397003,
+        "balanced_top1": 0.27586206896551724,
+        "auroc": 0.696247745873214,
+        "per_viewpoint": {
+          "left": {
+            "n": 83,
+            "top1": 0.25301204819277107,
+            "balanced_top1": 0.22916666666666666
+          },
+          "right": {
+            "n": 128,
+            "top1": 0.4453125,
+            "balanced_top1": 0.29347826086956524
+          },
+          "other": {
+            "n": 56,
+            "top1": 0.42857142857142855,
+            "balanced_top1": 0.36363636363636365
+          }
+        }
+      }
+    },
+    "classifier": {},
+    "predicted_policy": {}
+  }
+}
