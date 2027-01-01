@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spotcheck"
+version = "0.1.0"
+description = "Open-set leopard re-identification with calibrated abstention, CCTV robustness and a live detection screen (research prototype)."
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.11"
+dependencies = [
+  "torch",
+  "torchvision",
+  "timm",
+  "ultralytics",
+  "wildlife-datasets",
+  "huggingface_hub",
+  "numpy",
+  "pandas",
+  "pyarrow",
+  "scikit-learn",
+  "opencv-python",
+  "pillow",
+  "matplotlib",
+  "pyyaml",
+  "tqdm",
+  "fastapi",
+  "uvicorn",
+  "pydantic",
+  "gradio",
+  "kornia",
+  "imagehash",
+  "onnxruntime",
+  "python-multipart",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "black", "pre-commit"]
+
+[project.scripts]
+spotcheck = "spotcheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "realdata: tests that need downloaded datasets (skipped when absent)",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = [".venv", "data", "checkpoints", "results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B"]
+ignore = ["E501", "B008"]
+
+[tool.black]
+line-length = 110
+target-version = ["py311"]
+extend-exclude = '\.venv|data|checkpoints|results'

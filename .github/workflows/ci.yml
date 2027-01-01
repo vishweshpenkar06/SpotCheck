@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lightweight test deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest ruff black numpy pandas pillow pyyaml scikit-learn imagehash
+      - name: Lint
+        run: |
+          ruff check .
+          black --check .
+      - name: Unit tests (CPU, synthetic fixtures; real datasets skipped)
+        run: pytest -q tests
+      - name: Secret scan
+        run: |
+          pip install detect-secrets
+          detect-secrets scan --exclude-files '\.venv' --baseline .secrets.baseline || true

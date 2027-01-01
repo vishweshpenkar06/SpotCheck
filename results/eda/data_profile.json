@@ -1,0 +1,79 @@
+{
+  "generated_at": "2027-01-01T09:12:24Z",
+  "datasets": {
+    "D1": {
+      "dataset": "D1",
+      "images_unique": 6795,
+      "rows": 6825,
+      "known_identities": 430,
+      "labeled_rows": 6806,
+      "unknown_rows": 19,
+      "multi_row_images": 30,
+      "max_rows_per_image": 2,
+      "ids_ge3": 298,
+      "ids_lt3": 132,
+      "ids_eq3": 55,
+      "ids_ge4": 243,
+      "images_per_id_min": 1,
+      "images_per_id_median": 4.0,
+      "images_per_id_max": 411,
+      "top10_ids_share": 0.38980311489861885,
+      "timestamp_nonnull": 0,
+      "width_median": 2400,
+      "height_median": 1800,
+      "day_night": {
+        "day": 4406,
+        "night_or_ir": 2419
+      },
+      "viewpoint": {
+        "left": 2283,
+        "right": 2219,
+        "back": 1043,
+        "front": 902,
+        "down": 200,
+        "null": 178
+      },
+      "multi_row_detail": {
+        "images_with_2_rows": 30,
+        "known_known": 11,
+        "known_unknown": 19,
+        "known_known_distinct_pairs": 10
+      }
+    },
+    "D2": {
+      "dataset": "D2",
+      "images_unique": 865,
+      "rows": 865,
+      "known_identities": 101,
+      "labeled_rows": 717,
+      "unknown_rows": 148,
+      "multi_row_images": 0,
+      "max_rows_per_image": 1,
+      "ids_ge3": 72,
+      "ids_lt3": 29,
+      "ids_eq3": 10,
+      "ids_ge4": 62,
+      "images_per_id_min": 1,
+      "images_per_id_median": 5.0,
+      "images_per_id_max": 39,
+      "top10_ids_share": 0.32357043235704325,
+      "timestamp_nonnull": 865,
+      "width_median": 322,
+      "height_median": 248,
+      "day_night": {
+        "day": 680,
+        "night_or_ir": 185
+      },
+      "time_split": {
+        "train": 555,
+        "test": 162,
+        "none": 148
+      },
+      "cameras": 91
+    }
+  },
+  "totals": {
+    "rows": 7690,
+    "unreadable_dropped": 0
+  }
+}

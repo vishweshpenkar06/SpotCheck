@@ -1,0 +1,38 @@
+# Evaluation protocol. Frozen at G2 (protocol-freeze-v1).
+datasets: [D1, D2]
+models: [M0, M1, M2, M3]
+gallery_partition: train
+confidence_signals: [top1, margin, softmax_T]
+softmax_T_grid: [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0]
+confidence_signal: null          # chosen on validation in Sprint 4 (E6)
+threshold_rule:
+  type: target_precision
+  value: 0.90
+  on: val
+  per_dataset: true
+calibration: null                # chosen on validation in Sprint 4 (E7): temperature | isotonic
+ece_bins: 15
+ece_adaptive_bins: 10
+bootstrap: {n: 1000, ci: 0.95, cluster: identity, seed: 12345}
+robustness:
+  transforms: [ir_night, motion_blur, defocus_blur, low_res, jpeg, low_light, occlusion, partial_crop, cctv_preset]
+  severities: [1, 2, 3, 4, 5]
+final_robustness_subset:
+  transforms: [cctv_preset, ir_night, motion_blur, low_res, jpeg, low_light]
+  severities: [1, 3, 5]
+m0:
+  medoid_gallery: true
+  max_query_known: 300
+  max_query_unknown: 150
+  query_seed: 42
+  nfeatures: 2000
+  ratio: 0.75
+  ransac_reproj: 4.0
+  max_dim: 512
+low_quality:
+  min_box_side_px: 32
+  min_box_area_fraction: 0.005
+  min_laplacian_var: 1.0
+statuses: [OK, NO_LEOPARD, UNKNOWN, LOW_QUALITY]
+disclaimer: "Research prototype. Assists expert review. Not for enforcement decisions."
+match_view_caption: "Supports expert review. Not proof of identity."

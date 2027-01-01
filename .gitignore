@@ -1,0 +1,36 @@
+# data + heavy artifacts (never commit)
+data/raw/
+data/interim/
+checkpoints/
+outputs/
+runs/
+*.pt
+*.pth
+*.onnx
+*.engine
+results/runs/
+results/metrics/**/E3_cells_tmp/
+results/demo/*.mp4
+results/logs/
+
+# secrets + env
+.venv/
+.env
+.env.*
+*.pem
+*.key
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# os
+.DS_Store
+Thumbs.db

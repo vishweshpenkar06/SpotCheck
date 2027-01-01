@@ -1,0 +1,50 @@
+{
+  "gate": "1",
+  "passed": true,
+  "commit": "4742027",
+  "timestamp": "2027-01-01T09:41:36Z",
+  "criteria": [
+    {
+      "id": "G1.1",
+      "desc": "splits D1+D2 \u00d7 seeds 42/43/44 with sha256",
+      "status": "PASS",
+      "evidence": "all 12 split files present"
+    },
+    {
+      "id": "G1.2",
+      "desc": "split summary + stats exist",
+      "status": "PASS",
+      "evidence": "split_summary.md + split_stats.json"
+    },
+    {
+      "id": "G1.3",
+      "desc": "pHash threshold audit exists",
+      "status": "PASS",
+      "evidence": "results/eda/phash_threshold_audit.md"
+    },
+    {
+      "id": "G1.4",
+      "desc": "metrics definitions doc exists",
+      "status": "PASS",
+      "evidence": "results/metrics_definitions.md"
+    },
+    {
+      "id": "G1.5",
+      "desc": "degradation figure + audit exist",
+      "status": "PASS",
+      "evidence": "degradation_examples.png + degrade_audit.md"
+    },
+    {
+      "id": "G1.6",
+      "desc": "dummy harness result validates schema",
+      "status": "PASS",
+      "evidence": "results/metrics/dummy_*.json (1 matches)"
+    },
+    {
+      "id": "G1.7",
+      "desc": "tests pass (incl. leakage/metric/degrade)",
+      "status": "PASS",
+      "evidence": "................................................................         [100%]"
+    }
+  ]
+}

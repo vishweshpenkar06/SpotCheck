@@ -1,0 +1,68 @@
+{
+  "gate": "0",
+  "passed": true,
+  "commit": "4742027",
+  "timestamp": "2027-01-01T09:40:22Z",
+  "criteria": [
+    {
+      "id": "G0.1",
+      "desc": "repo governance files exist",
+      "status": "PASS",
+      "evidence": "files present"
+    },
+    {
+      "id": "G0.2",
+      "desc": "hardware + verify log docs exist",
+      "status": "PASS",
+      "evidence": "docs/HARDWARE.md & VERIFY_LOG.md"
+    },
+    {
+      "id": "G0.3",
+      "desc": "unified parquet exists",
+      "status": "PASS",
+      "evidence": "data/interim/leopards.parquet"
+    },
+    {
+      "id": "G0.4",
+      "desc": "D1 profile matches raw: 6795 images / 6825 rows / 430 ids / 19 unknown",
+      "status": "PASS",
+      "evidence": "results/eda/data_counts.json: D1 6795 imgs/6825 rows/430 ids"
+    },
+    {
+      "id": "G0.5",
+      "desc": "D2 profile matches: 865 imgs / 717 labeled / 148 unknown / 101 known ids",
+      "status": "PASS",
+      "evidence": "results/eda/data_counts.json: D2 865 rows"
+    },
+    {
+      "id": "G0.6",
+      "desc": "contamination audit recorded (MegaDescriptor saw 5373 D1 rows / 430 ids)",
+      "status": "PASS",
+      "evidence": "results/eda/contamination_audit.json: MegaDescriptor-T-224 pretraining saw all 430 LeopardID2022 i"
+    },
+    {
+      "id": "G0.7",
+      "desc": "EDA figures + report exist",
+      "status": "PASS",
+      "evidence": "figures + e0_report.md"
+    },
+    {
+      "id": "G0.8",
+      "desc": "crop caches built (256, 512)",
+      "status": "PASS",
+      "evidence": "crops256 + crops512 manifests"
+    },
+    {
+      "id": "G0.9",
+      "desc": "manifest verify passes",
+      "status": "PASS",
+      "evidence": "MANIFEST OK"
+    },
+    {
+      "id": "G0.10",
+      "desc": "test suite passes",
+      "status": "PASS",
+      "evidence": "................................................................         [100%]"
+    }
+  ]
+}

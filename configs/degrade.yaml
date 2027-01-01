@@ -1,0 +1,24 @@
+# CCTV-like degradation parameters. Frozen at G2 (protocol-freeze-v1).
+severities: [1, 2, 3, 4, 5]
+transforms:
+  ir_night:
+    contrast: [0.9, 0.8, 0.65, 0.55, 0.5]
+    noise_sigma: [0.02, 0.04, 0.06, 0.09, 0.12]
+    vignette: [0.1, 0.2, 0.35, 0.5, 0.6]
+  motion_blur:
+    kernel_length: [5, 9, 15, 25, 41]
+  defocus_blur:
+    sigma: [1.0, 2.0, 3.0, 5.0, 8.0]
+  low_res:
+    downscale: [2, 3, 4, 6, 8]
+  jpeg:
+    quality: [60, 40, 25, 15, 8]
+  low_light:
+    gamma: [1.5, 2.0, 2.5, 3.0, 3.5]
+    noise_sigma: [0.02, 0.04, 0.06, 0.09, 0.12]
+  occlusion:
+    area_fraction: [0.10, 0.20, 0.30, 0.40, 0.50]
+  partial_crop:
+    keep_fraction: [0.90, 0.75, 0.60, 0.45, 0.30]
+  cctv_preset:
+    components: [ir_night, motion_blur, low_res, jpeg]

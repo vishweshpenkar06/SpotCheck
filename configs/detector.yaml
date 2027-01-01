@@ -1,0 +1,13 @@
+# YOLO detector training config (YOLO11n / YOLO26n, single class leopard)
+class_name: leopard
+img_size: 640
+batch: 8
+epochs_v0: 12
+epochs_final: 40
+patience: 12
+conf_threshold: 0.25
+iou_threshold: 0.7
+resize_to: 768
+models_to_compare: [yolo11n.pt, yolo26n.pt]
+# Detection split comes from the identification split (seed 42): train images = id-train + excluded-only extras,
+# val = id-val_known images, test = id-test images (read only by allowlisted final scripts + ledger).

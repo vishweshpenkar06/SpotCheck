@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="live-token" content="__LIVE_TOKEN__">
+  <title>SpotCheck · Live</title>
+  <link rel="stylesheet" href="/static/live.css">
+  <script src="/static/live.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SpotCheck <span class="dot">·</span> Live</div>
+    <div class="disclaimer" role="note">__DISCLAIMER__</div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-col">
+      <div class="source-row" aria-label="Video source">
+        <button id="btn-webcam" class="btn" type="button">Webcam</button>
+        <label class="btn file-btn">File<input id="file-input" type="file" accept="video/mp4,video/x-matroska,video/webm,video/quicktime,video/avi" hidden></label>
+        <input id="stream-url" class="url-input" type="password" autocomplete="off" placeholder="RTSP / HTTP stream URL (your own camera)">
+        <button id="btn-stream" class="btn" type="button">Connect</button>
+        <button id="btn-stop" class="btn btn-ghost" type="button">Stop</button>
+      </div>
+
+      <div class="stage" id="stage">
+        <img id="stream" class="stream" alt="Live annotated stream" hidden>
+        <img id="frozen" class="stream" alt="Frozen frame" hidden>
+        <div id="stage-card" class="stage-card">
+          <h2 id="stage-title">Choose a source to begin</h2>
+          <p id="stage-sub">Webcam, a video file, or a stream URL from a camera you control. Live detection boxes are drawn server-side; identification happens only when you freeze a frame.</p>
+          <div id="spinner" class="spinner" hidden></div>
+          <button id="btn-retry" class="btn" type="button" hidden>Retry</button>
+        </div>
+        <div class="telemetry" id="telemetry" hidden>
+          <span id="tele-live">LIVE</span>
+          <span id="tele-fps">– FPS</span>
+          <span id="tele-rec" class="rec" hidden>● REC</span>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button id="btn-freeze" class="btn btn-primary" type="button" disabled>Freeze &amp; Identify <kbd>F</kbd></button>
+        <button id="btn-resume" class="btn" type="button" disabled>Resume <kbd>R</kbd></button>
+        <button id="btn-snapshot" class="btn" type="button" disabled>Snapshot <kbd>S</kbd></button>
+        <button id="btn-record" class="btn btn-ghost" type="button" disabled>Record video</button>
+      </div>
+
+      <div class="pill-row">
+        <span id="pill-state" class="pill" aria-live="polite">Idle</span>
+        <span id="pill-dets" class="pill">No leopard detected</span>
+      </div>
+    </section>
+
+    <aside class="review-panel" aria-live="polite">
+      <div class="panel-head">
+        <h2>Review</h2>
+        <span id="review-when" class="muted"></span>
+      </div>
+      <div id="review-idle" class="review-idle">
+        <p>Freeze a frame to review.</p>
+        <p class="muted">Top-3 gallery candidates with calibrated confidence, or <strong>UNKNOWN</strong> when the evidence is not strong enough.</p>
+      </div>
+      <div id="review-loading" class="review-loading" hidden>Analyzing frame…</div>
+      <div id="review-result" hidden>
+        <div id="res-banner" class="banner"></div>
+        <div id="res-meta" class="meta-grid"></div>
+        <ol id="res-cands" class="cands"></ol>
+        <div id="res-match" class="match-wrap" hidden>
+          <img id="res-match-img" class="match-img" alt="Match view: query and nearest gallery image with matched keypoints">
+          <p class="caption">Supports expert review. Not proof of identity.</p>
+        </div>
+        <p id="res-note" class="muted small"></p>
+      </div>
+      <p class="panel-disclaimer">__DISCLAIMER__</p>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <span id="foot-version">model: —</span>
+    <span id="foot-stream">stream: idle</span>
+    <span id="toast" class="toast" role="status"></span>
+  </footer>
+</body>
+</html>

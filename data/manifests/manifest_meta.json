@@ -1,0 +1,10 @@
+{
+  "note": "INDEX entries are sha256 over sorted 'path|size' lines; archives hashed in full",
+  "entries": {
+    "data/raw/LeopardID2022/leopard.coco.tar.gz": "f2a9178c269a9761a7b16f1841897b65526521b0a77c921d072e7b4b12b430ad",
+    "data/raw/LeopardID2022/leopard.coco/annotations/instances_train2022.json": "f51234872551b7cb7e6bd6e29f7e8a4373d98714d2e9b99004882fa466de74bd",
+    "data/raw/LeopardID102/LeopardID102.zip": "c50970c3f8aea6d5ed06b184bec901eff22277864afa7dae219985232ebab298",
+    "INDEX:D1_images:count=13590": "4db1f2c776df8ca08f296ba4a855812603eb95e7eba7a54f6b2de0e1e3e9df84",
+    "INDEX:D2_images:count=865": "0b07b872a67bb264c680a05e644504588161073d23946bccfbb40a21a650097a"
+  }
+}

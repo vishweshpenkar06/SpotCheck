@@ -1,0 +1,16 @@
+{
+  "verified_at": "2026-12-16",
+  "source": "https://raw.githubusercontent.com/WildlifeDatasets/wildlife-tools/main/baselines/data/metadata/combined/combined_all.csv",
+  "notebook": "https://github.com/WildlifeDatasets/wildlife-tools/blob/main/baselines/training/MegaDescriptor-T-224.ipynb",
+  "leopardid2022_rows_in_combined": 5373,
+  "leopardid2022_unique_identities": 430,
+  "leopardid102_rows_in_combined": 0,
+  "implication": "MegaDescriptor-T-224 pretraining saw all 430 LeopardID2022 identities -> D1 is in-domain (pretraining-contaminated) for M1 and M3; D2 is the clean headline benchmark; M0/M2 are clean on D1.",
+  "d1_json_licenses_field": [
+    {
+      "url": "http://creativecommons.org/licenses/by-nc-nd/2.0/",
+      "id": 3,
+      "name": "Attribution-NonCommercial-NoDerivs License"
+    }
+  ]
+}

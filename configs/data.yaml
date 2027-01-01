@@ -1,0 +1,25 @@
+datasets:
+  D1:
+    name: LeopardID2022
+    root: data/raw/LeopardID2022
+    coco_json: leopard.coco/annotations/instances_train2022.json
+    images_dir: leopard.coco/images/train2022
+    archive_url: https://lilawildlife.blob.core.windows.net/lila-wildlife/wild-me/leopard.coco.tar.gz
+    license: "CDLA-Permissive-1.0 (LILA page) / CC BY-NC-ND 2.0 (COCO JSON licenses field) — conflict logged D-003"
+  D2:
+    name: LeopardID102
+    root: data/raw/LeopardID102
+    hf_repo: WildCAT-Datasets/LeopardID102
+    zip: LeopardID102.zip
+    license: "CC BY-NC-SA 4.0"
+min_images_per_individual: 3
+unknown_fraction_val: 0.15
+unknown_fraction_test: 0.15
+seeds: [42, 43, 44]
+phash_hash_size: 8   # 64-bit pHash (audited: 8x8 matches near-dups better than 16x16; see results/eda/phash_threshold_audit.md)
+phash_threshold: 10
+crop_margin: 0.10
+crop_cache_sizes: [256, 512]
+day_night:
+  luminance_threshold: 60
+  saturation_threshold: 25

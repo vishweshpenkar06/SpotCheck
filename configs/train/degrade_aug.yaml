@@ -1,0 +1,24 @@
+backbone: hf-hub:BVRA/MegaDescriptor-T-224
+image_size: 224
+augmentation: degrade_aug
+epochs: 30
+patience: 6
+batch_P: 8
+batch_K: 3
+grad_accum: 2
+optimizer:
+  name: adamw
+  lr_backbone: 1.0e-5
+  lr_head: 1.0e-3
+  weight_decay: 0.05
+scheduler:
+  name: cosine
+  warmup_epochs: 2
+loss:
+  name: arcface
+  margin: 0.3
+  scale: 30.0
+amp: true
+seed: 42
+split_seed: 42
+flip: false
