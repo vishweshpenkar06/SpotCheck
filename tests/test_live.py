@@ -105,7 +105,7 @@ def test_hanging_source_returns_error_and_server_stays_up(tmp_path):
 
 def test_stream_source_credentials_masked(tmp_path):
     client, hdr, mgr, captures = _setup(tmp_path)
-    url = "rtsp://user:supersecret@192.0.2.10:554/stream1"
+    url = "rtsp://user:supersecret@192.0.2.10:554/stream1"  # pragma: allowlist secret
     r = client.post("/live/source", json={"kind": "stream", "value": url, "wait_s": 2}, headers=hdr)
     assert r.status_code == 200
     st = client.get("/live/status").json()

@@ -26,4 +26,4 @@ jobs:
       - name: Secret scan
         run: |
           pip install detect-secrets
-          detect-secrets scan --exclude-files '\.venv' --baseline .secrets.baseline || true
+          git ls-files -z | xargs -0 detect-secrets-hook --exclude-files '^(data/manifests/manifest_meta\.json|results/eda/split_stats\.json|results/metrics/(m3_degrade_aug_seed42_best|m3_no_aug_seed42_best|m3d2_seed42_best)\.json)$'

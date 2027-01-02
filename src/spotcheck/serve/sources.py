@@ -22,7 +22,7 @@ class SourceSpec:
 
 
 def mask_url(url: str) -> str:
-    """scheme://host only — never scheme://user:pass@host or path/query."""
+    """scheme://host only — strip embedded credentials and path/query."""
     try:
         p = urlparse(url)
         host = p.hostname or ""
